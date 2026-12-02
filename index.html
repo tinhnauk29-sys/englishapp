@@ -43,4 +43,1059 @@
     }
 
     header {
-      padding: 14px
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      color: #60a5fa;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    main {
+      padding: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .section { display: none; animation: fade 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sub-tabs / Pills */
+    .sub-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .sub-nav::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-accent { background: var(--accent); color: #fff; width: 100%; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); width: 100%; border: 1px solid rgba(255,255,255,0.1); }
+    .btn-success { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Flashcard 3D */
+    .fc-scene { height: 280px; perspective: 1000px; margin-bottom: 16px; cursor: pointer; }
+    .fc-inner { width: 100%; height: 100%; position: relative; transition: transform 0.5s; transform-style: preserve-3d; }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border-radius: 22px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .fc-back { transform: rotateY(180deg); background: linear-gradient(145deg, #1e293b, #0f172a); border-color: rgba(59,130,246,0.4); }
+    .speak-btn {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(59,130,246,0.2); color: #60a5fa; border: none; font-size: 16px; cursor: pointer;
+    }
+
+    /* Game: Match Mania */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-tile {
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 10px; border-radius: 14px; text-align: center; font-size: 14px; font-weight: 600;
+      min-height: 58px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .match-tile.selected { border-color: var(--primary); background: rgba(59,130,246,0.25); color: #93c5fd; }
+    .match-tile.matched { opacity: 0.25; pointer-events: none; border-color: var(--success); }
+    .match-tile.wrong { border-color: var(--danger); background: rgba(239,68,68,0.25); }
+
+    /* Game: Scramble */
+    .letter-bank, .answer-slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; min-height: 44px; }
+    .char-btn {
+      width: 38px; height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+      background: var(--surface-2); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+      text-transform: uppercase;
+    }
+    .char-btn.slot { background: rgba(59,130,246,0.25); border-color: var(--primary); }
+
+    /* Options & Inputs */
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text); font-size: 14px; font-weight: 500; margin-bottom: 8px; cursor: pointer;
+    }
+    .opt-btn.correct { background: rgba(16,185,129,0.25); border-color: var(--success); color: #34d399; }
+    .opt-btn.wrong { background: rgba(239,68,68,0.25); border-color: var(--danger); color: #f87171; }
+
+    input, textarea, select {
+      width: 100%; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12);
+      color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; user-select: text;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Reading & Passage */
+    .passage-box {
+      background: rgba(0,0,0,0.25); padding: 14px; border-radius: 14px; font-size: 14px;
+      line-height: 1.65; color: #cbd5e1; max-height: 240px; overflow-y: auto; margin-bottom: 14px;
+      user-select: text; border-left: 3px solid var(--primary);
+    }
+
+    .explain-box {
+      margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25); font-size: 13px; line-height: 1.5; color: #93c5fd; display: none;
+    }
+
+    /* Grammar Theory */
+    .grammar-formula {
+      background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 10px 12px; border-radius: 10px; font-family: monospace; font-size: 13px; color: #ddd6fe; margin: 8px 0;
+    }
+
+    /* Speaking Timer */
+    .timer-display {
+      font-size: 36px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+      color: #60a5fa; margin: 10px 0;
+    }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-around;
+      padding-top: 10px; padding-bottom: calc(10px + var(--safe-bottom)); z-index: 40;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; width: 25%;
+    }
+    .nav-btn.active { color: #60a5fa; }
+    .nav-btn span:first-child { font-size: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>IELTS Master Pro</h1>
+    <div class="badge" id="streakBadge">Từ thuộc: 0/0</div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: TỪ VỰNG & TRÒ CHƠI ==================== -->
+    <section id="sec-vocab" class="section active">
+      <div class="sub-nav">
+        <button class="pill active" onclick="switchVocabMode('flashcard', this)">🗂️ Flashcard</button>
+        <button class="pill" onclick="switchVocabMode('match', this)">🧩 Nối từ nhanh</button>
+        <button class="pill" onclick="switchVocabMode('gapfill', this)">✍️ Điền ngữ cảnh</button>
+        <button class="pill" onclick="switchVocabMode('scramble', this)">🔤 Xếp chữ</button>
+      </div>
+
+      <!-- 1.1 Flashcard -->
+      <div id="vmode-flashcard">
+        <div class="fc-scene" onclick="document.getElementById('fcInner').classList.toggle('flipped')">
+          <div class="fc-inner" id="fcInner">
+            <div class="fc-face">
+              <span id="fcTag" style="position:absolute; top:16px; left:18px; font-size:11px; padding:4px 10px; border-radius:10px; background:rgba(245,158,11,0.15); color:#fbbf24; font-weight:700;">Band 7.0+</span>
+              <button class="speak-btn" onclick="event.stopPropagation(); speak(vocabList[fcIdx].w)">🔊</button>
+              <div id="fcWord" style="font-size:30px; font-weight:800; margin-bottom:6px;">ubiquitous</div>
+              <div id="fcPhon" style="font-size:15px; color:#60a5fa; margin-bottom:12px;">/juːˈbɪkwɪtəs/</div>
+              <div style="font-size:12px; color:var(--muted);">Chạm để lật xem nghĩa & ví dụ IELTS</div>
+            </div>
+            <div class="fc-face fc-back">
+              <button class="speak-btn" onclick="event.stopPropagation(); speak(vocabList[fcIdx].ex)">🗣️</button>
+              <div id="fcMean" style="font-size:22px; font-weight:700; color:#34d399; margin-bottom:14px;">có mặt ở khắp mọi nơi</div>
+              <div id="fcEx" style="font-size:14px; color:#cbd5e1; line-height:1.5; background:rgba(255,255,255,0.05); padding:12px; border-radius:12px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn btn-danger" onclick="markVocab(false)">❌ Chưa nhớ</button>
+          <button class="btn btn-success" onclick="markVocab(true)">✅ Đã thuộc</button>
+        </div>
+        <button class="btn btn-secondary" onclick="nextFlashcard()">Thẻ tiếp theo ➔</button>
+      </div>
+
+      <!-- 1.2 Game Nối từ -->
+      <div id="vmode-match" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; color:var(--muted);">Chọn 1 từ tiếng Anh + 1 nghĩa đúng</span>
+            <span id="matchTimer" style="font-weight:800; color:#34d399;">0s</span>
+          </div>
+          <div class="match-grid" id="matchGrid"></div>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="initMatchGame()">🔄 Chơi ván mới</button>
+        </div>
+      </div>
+
+      <!-- 1.3 Game Điền từ ngữ cảnh -->
+      <div id="vmode-gapfill" style="display:none;">
+        <div class="card">
+          <div style="font-size:12px; color:#60a5fa; font-weight:700; margin-bottom:8px;">CHỌN TỪ ACADEMIC PHÙ HỢP VÀO CHỖ TRỐNG</div>
+          <p id="gapSentence" style="font-size:16px; line-height:1.6; margin-bottom:16px; font-weight:600;"></p>
+          <div id="gapOptions"></div>
+          <div id="gapFeedback" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
+          <button class="btn btn-secondary" style="margin-top:12px;" onclick="initGapGame()">Câu tiếp theo ➔</button>
+        </div>
+      </div>
+
+      <!-- 1.4 Game Xếp chữ -->
+      <div id="vmode-scramble" style="display:none;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:12px; color:#c084fc; font-weight:700; margin-bottom:6px;">SẮP XẾP CHỮ CÁI THÀNH TỪ ĐÚNG</div>
+          <div id="scramMeaning" style="font-size:18px; font-weight:700; color:#34d399; margin-bottom:6px;"></div>
+          <button class="btn btn-secondary" style="width:auto; padding:6px 14px; font-size:12px; margin-bottom:10px;" onclick="speak(scramTarget.w)">🔊 Nghe phát âm</button>
+          <div class="answer-slots" id="scramSlots"></div>
+          <div class="letter-bank" id="scramBank"></div>
+          <div id="scramStatus" style="font-weight:700; min-height:22px; margin-bottom:10px;"></div>
+          <div class="grid-2">
+            <button class="btn btn-secondary" onclick="resetScramble()">Xóa xếp lại</button>
+            <button class="btn btn-primary" onclick="initScrambleGame()">Từ khác ➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NGỮ PHÁP IELTS ==================== -->
+    <section id="sec-grammar" class="section">
+      <div class="sub-nav" id="grammarTopicsNav"></div>
+
+      <div class="card">
+        <h3 id="gramTitle" style="font-size:17px; color:#60a5fa; margin-bottom:8px;"></h3>
+        <p id="gramDesc" style="font-size:13px; color:#cbd5e1; line-height:1.5; margin-bottom:8px;"></p>
+        <div class="grammar-formula" id="gramFormula"></div>
+        <p id="gramExample" style="font-size:13px; color:#34d399; font-style:italic;"></p>
+      </div>
+
+      <div class="card">
+        <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px;">BÀI TẬP VẬN DỤNG</div>
+        <p id="gramQuestion" style="font-size:15px; font-weight:600; line-height:1.5; margin-bottom:14px;"></p>
+        <div id="gramOptions"></div>
+        <div class="explain-box" id="gramExplain"></div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="nextGrammarQuestion()">Câu luyện tập tiếp theo ➔</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 4 KỸ NĂNG IELTS ==================== -->
+    <section id="sec-skills" class="section">
+      <div class="sub-nav">
+        <button class="pill active" onclick="switchSkill('listening', this)">🎧 Listening</button>
+        <button class="pill" onclick="switchSkill('reading', this)">📖 Reading</button>
+        <button class="pill" onclick="switchSkill('speaking', this)">🎙️ Speaking</button>
+        <button class="pill" onclick="switchSkill('writing', this)">✍️ Writing</button>
+      </div>
+
+      <!-- 3.1 LISTENING -->
+      <div id="skill-listening">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:700; color:#60a5fa;">IELTS Listening Practice</span>
+            <select id="listenSelect" style="width:auto; padding:6px 10px; font-size:12px;" onchange="loadListening(this.value)"></select>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <button class="btn btn-primary" onclick="playListening(0.95)">▶️ Nghe tốc độ chuẩn</button>
+            <button class="btn btn-secondary" onclick="playListening(0.75)">🐢 Nghe chậm (0.75x)</button>
+          </div>
+          <button class="btn btn-danger" style="margin-bottom:14px; padding:8px;" onclick="window.speechSynthesis.cancel()">⏹️ Dừng đọc</button>
+
+          <div id="listenQuestions"></div>
+          <button class="btn btn-success" style="margin-top:8px;" onclick="checkListening()">Chấm điểm bài nghe</button>
+          <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleTranscript()">👁️ Xem / Ẩn Transcript</button>
+          <div id="listenTranscript" class="passage-box" style="display:none; margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- 3.2 READING -->
+      <div id="skill-reading" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700; color:#34d399;">Academic Reading (T / F / NG)</span>
+            <select id="readSelect" style="width:auto; padding:6px 10px; font-size:12px;" onchange="loadReading(this.value)"></select>
+          </div>
+          <div class="passage-box" id="readPassage"></div>
+          <div id="readQuestions"></div>
+        </div>
+      </div>
+
+      <!-- 3.3 SPEAKING -->
+      <div id="skill-speaking" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700; color:#c084fc;">IELTS Speaking Simulator</span>
+            <select id="speakPartSelect" style="width:auto; padding:6px 10px; font-size:12px;" onchange="loadSpeaking(this.value)">
+              <option value="0">Part 1: Hometown & Study</option>
+              <option value="1">Part 2: Cue Card (2 mins)</option>
+              <option value="2">Part 3: Discussion</option>
+            </select>
+          </div>
+          <div style="background:rgba(192,132,252,0.12); border:1px solid rgba(192,132,252,0.3); padding:14px; border-radius:14px; margin-bottom:12px;">
+            <div id="speakPrompt" style="font-size:15px; font-weight:700; line-height:1.5; margin-bottom:8px;"></div>
+            <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px; width:auto;" onclick="speak(document.getElementById('speakPrompt').innerText)">🔊 Giám khảo đọc câu hỏi</button>
+          </div>
+
+          <!-- Timer -->
+          <div class="timer-display" id="speakTimer">02:00</div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <button class="btn btn-secondary" onclick="startSpeakTimer(60)">⏱️ 1p Chuẩn bị</button>
+            <button class="btn btn-primary" onclick="startSpeakTimer(120)">🎙️ 2p Trả lời</button>
+          </div>
+
+          <!-- Audio Recorder -->
+          <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:12px; margin-bottom:12px;">
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Ghi âm trực tiếp để tự kiểm tra phát âm & độ trôi chảy:</div>
+            <div class="grid-2">
+              <button class="btn btn-danger" id="btnRecStart" onclick="startRecording()">🔴 Bắt đầu ghi âm</button>
+              <button class="btn btn-secondary" id="btnRecStop" onclick="stopRecording()" disabled>⏹️ Dừng & Nghe lại</button>
+            </div>
+            <audio id="audioPlayback" controls style="width:100%; margin-top:10px; display:none; height:36px;"></audio>
+          </div>
+
+          <button class="btn btn-secondary" onclick="toggleSpeakIdeas()">💡 Gợi ý từ vựng & Ý tưởng Band 7.5+</button>
+          <div id="speakIdeas" class="explain-box" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- 3.4 WRITING -->
+      <div id="skill-writing" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700; color:#fbbf24;">IELTS Writing Lab</span>
+            <select id="writeSelect" style="width:auto; padding:6px 10px; font-size:12px;" onchange="loadWriting(this.value)">
+              <option value="0">Task 1: Line Graph / Trend</option>
+              <option value="1">Task 2: Technology & Education</option>
+            </select>
+          </div>
+          <div id="writePrompt" style="font-size:14px; line-height:1.55; background:rgba(255,255,255,0.04); padding:12px; border-radius:12px; margin-bottom:12px;"></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px;">
+            <span>Bài làm của bạn:</span>
+            <span id="wordCounter" style="color:#34d399; font-weight:700;">0 từ</span>
+          </div>
+          <textarea id="writeArea" rows="7" placeholder="Viết bài luận tiếng Anh của bạn tại đây..." oninput="countWords()"></textarea>
+          <button class="btn btn-accent" style="margin-top:12px;" onclick="toggleSampleEssay()">📝 Xem Dàn ý & Bài mẫu Band 8.0</button>
+          <div id="writeSample" class="passage-box" style="display:none; margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: QUẢN LÝ KHO TỪ ==================== -->
+    <section id="sec-manage" class="section">
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:10px;">Thêm từ vựng IELTS mới</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" id="newW" placeholder="Từ vựng (VD: exacerbate)" />
+          <input type="text" id="newP" placeholder="Phiên âm (VD: /ɪɡˈzæsəbeɪt/)" />
+          <input type="text" id="newM" placeholder="Nghĩa tiếng Việt (VD: làm trầm trọng thêm)" />
+          <input type="text" id="newE" placeholder="Ví dụ (VD: Pollution exacerbates respiratory diseases.)" />
+          <button class="btn btn-primary" onclick="addNewVocab()">+ Thêm vào kho học</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:10px;">Sao lưu dữ liệu học tập</h3>
+        <div class="grid-2">
+          <button class="btn btn-secondary" onclick="backupData()">📋 Copy mã lưu</button>
+          <button class="btn btn-secondary" onclick="restoreData()">📥 Khôi phục</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px; margin-bottom:10px;">Danh sách từ hiện có (<span id="vocabCount">0</span>)</h3>
+      <div id="manageList"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchMainTab('vocab', this)">
+      <span>🎮</span><span>Từ & Game</span>
+    </button>
+    <button class="nav-btn" onclick="switchMainTab('grammar', this)">
+      <span>📐</span><span>Ngữ pháp</span>
+    </button>
+    <button class="nav-btn" onclick="switchMainTab('skills', this)">
+      <span>🎯</span><span>4 Kỹ năng</span>
+    </button>
+    <button class="nav-btn" onclick="switchMainTab('manage', this)">
+      <span>📚</span><span>Kho từ</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== DỮ LIỆU TỪ VỰNG IELTS ====================
+    const DEFAULT_VOCAB = [
+      { id: 1, w: "ubiquitous", p: "/juːˈbɪkwɪtəs/", m: "có mặt ở khắp nơi", ex: "Digital devices have become ubiquitous in modern classrooms.", gap: "Digital devices have become _______ in modern classrooms.", ok: false },
+      { id: 2, w: "exacerbate", p: "/ɪɡˈzæsəbeɪt/", m: "làm trầm trọng thêm", ex: "Rapid urbanization can exacerbate traffic congestion.", gap: "Rapid urbanization can _______ traffic congestion.", ok: false },
+      { id: 3, w: "mitigate", p: "/ˈmɪtɪɡeɪt/", m: "giảm nhẹ hậu quả", ex: "Governments must act to mitigate the effects of climate change.", gap: "Governments must act to _______ the effects of climate change.", ok: false },
+      { id: 4, w: "deteriorate", p: "/dɪˈtɪəriəreɪt/", m: "xuống cấp, tệ đi", ex: "Without maintenance, public infrastructure will deteriorate.", gap: "Without maintenance, public infrastructure will _______.", ok: false },
+      { id: 5, w: "unprecedented", p: "/ʌnˈpresɪdentɪd/", m: "chưa từng có tiền lệ", ex: "The internet has brought about unprecedented access to information.", gap: "The internet has brought about _______ access to information.", ok: false },
+      { id: 6, w: "indispensable", p: "/ˌɪndɪˈspensəbl/", m: "không thể thiếu", ex: "Critical thinking is an indispensable skill for university students.", gap: "Critical thinking is an _______ skill for university students.", ok: false },
+      { id: 7, w: "proliferate", p: "/prəˈlɪfəreɪt/", m: "sinh sôi, phát triển nhanh", ex: "Online learning platforms have proliferated in recent years.", gap: "Online learning platforms have _______ in recent years.", ok: false },
+      { id: 8, w: "scrutinize", p: "/ˈskruːtənaɪz/", m: "xem xét kỹ lưỡng", ex: "Researchers carefully scrutinized the statistical data.", gap: "Researchers carefully _______ the statistical data.", ok: false }
+    ];
+
+    let vocabList = JSON.parse(localStorage.getItem('ielts_vocab_v2')) || [...DEFAULT_VOCAB];
+    let fcIdx = 0;
+
+    function saveVocab() {
+      localStorage.setItem('ielts_vocab_v2', JSON.stringify(vocabList));
+      const done = vocabList.filter(v => v.ok).length;
+      document.getElementById('streakBadge').textContent = `Từ thuộc: ${done}/${vocabList.length}`;
+      document.getElementById('vocabCount').textContent = vocabList.length;
+    }
+
+    function speak(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== FLASHCARD & GAMES ====================
+    function switchVocabMode(mode, btn) {
+      document.querySelectorAll('#sec-vocab .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      ['flashcard', 'match', 'gapfill', 'scramble'].forEach(m => {
+        document.getElementById('vmode-' + m).style.display = (m === mode) ? 'block' : 'none';
+      });
+      if (mode === 'match') initMatchGame();
+      if (mode === 'gapfill') initGapGame();
+      if (mode === 'scramble') initScrambleGame();
+    }
+
+    function renderFlashcard() {
+      if (vocabList.length === 0) return;
+      if (fcIdx >= vocabList.length) fcIdx = 0;
+      const item = vocabList[fcIdx];
+      document.getElementById('fcInner').classList.remove('flipped');
+      document.getElementById('fcWord').textContent = item.w;
+      document.getElementById('fcPhon').textContent = item.p || '';
+      document.getElementById('fcMean').textContent = item.m;
+      document.getElementById('fcEx').textContent = item.ex || 'Chưa có câu ví dụ.';
+      const tag = document.getElementById('fcTag');
+      tag.textContent = item.ok ? 'Đã thuộc ✓' : 'Đang học';
+      tag.style.color = item.ok ? '#34d399' : '#fbbf24';
+    }
+
+    function nextFlashcard() { fcIdx = (fcIdx + 1) % vocabList.length; renderFlashcard(); }
+    function markVocab(status) { vocabList[fcIdx].ok = status; saveVocab(); nextFlashcard(); }
+
+    // Game 1: Match Mania
+    let matchSelected = null, matchSeconds = 0, matchInterval = null, matchedPairs = 0;
+    function initMatchGame() {
+      clearInterval(matchInterval);
+      matchSeconds = 0; matchedPairs = 0; matchSelected = null;
+      document.getElementById('matchTimer').textContent = '0s';
+      matchInterval = setInterval(() => {
+        matchSeconds++;
+        document.getElementById('matchTimer').textContent = matchSeconds + 's';
+      }, 1000);
+
+      const sample = [...vocabList].sort(() => 0.5 - Math.random()).slice(0, 4);
+      let tiles = [];
+      sample.forEach(item => {
+        tiles.push({ id: item.id, text: item.w, type: 'en' });
+        tiles.push({ id: item.id, text: item.m, type: 'vi' });
+      });
+      tiles.sort(() => 0.5 - Math.random());
+
+      const grid = document.getElementById('matchGrid');
+      grid.innerHTML = '';
+      tiles.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'match-tile';
+        div.textContent = t.text;
+        div.onclick = () => handleMatchClick(div, t);
+        grid.appendChild(div);
+      });
+    }
+
+    function handleMatchClick(el, tile) {
+      if (tile.type === 'en') speak(tile.text);
+      if (!matchSelected) {
+        matchSelected = { el, tile };
+        el.classList.add('selected');
+        return;
+      }
+      if (matchSelected.el === el) {
+        el.classList.remove('selected');
+        matchSelected = null;
+        return;
+      }
+      if (matchSelected.tile.id === tile.id && matchSelected.tile.type !== tile.type) {
+        el.classList.add('matched');
+        matchSelected.el.classList.add('matched');
+        matchSelected.el.classList.remove('selected');
+        matchSelected = null;
+        matchedPairs++;
+        if (matchedPairs === 4) {
+          clearInterval(matchInterval);
+          setTimeout(() => alert(`Hoàn thành xuất sắc trong ${matchSeconds} giây!`), 200);
+        }
+      } else {
+        el.classList.add('wrong');
+        matchSelected.el.classList.add('wrong');
+        const prev = matchSelected.el;
+        matchSelected = null;
+        setTimeout(() => {
+          el.classList.remove('wrong', 'selected');
+          prev.classList.remove('wrong', 'selected');
+        }, 450);
+      }
+    }
+
+    // Game 2: Context Gap-Fill
+    function initGapGame() {
+      const valid = vocabList.filter(v => v.gap);
+      const pool = valid.length >= 4 ? valid : vocabList;
+      const shuffled = [...pool].sort(() => 0.5 - Math.random());
+      const target = shuffled[0];
+      const opts = shuffled.slice(0, 4).sort(() => 0.5 - Math.random());
+
+      document.getElementById('gapSentence').textContent = target.gap || `Từ nào có nghĩa là "${target.m}"?`;
+      document.getElementById('gapFeedback').textContent = '';
+      const box = document.getElementById('gapOptions');
+      box.innerHTML = '';
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = o.w;
+        b.onclick = () => {
+          document.querySelectorAll('#gapOptions .opt-btn').forEach(x => x.disabled = true);
+          if (o.id === target.id) {
+            b.classList.add('correct');
+            document.getElementById('gapFeedback').style.color = '#34d399';
+            document.getElementById('gapFeedback').textContent = `Chính xác! ${target.w} (${target.m})`;
+            speak(target.ex || target.w);
+          } else {
+            b.classList.add('wrong');
+            document.getElementById('gapFeedback').style.color = '#f87171';
+            document.getElementById('gapFeedback').textContent = `Sai rồi! Đáp án đúng là: ${target.w}`;
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+
+    // Game 3: Word Scramble
+    let scramTarget = null, scramPicked = [];
+    function initScrambleGame() {
+      scramTarget = vocabList[Math.floor(Math.random() * vocabList.length)];
+      document.getElementById('scramMeaning').textContent = scramTarget.m;
+      document.getElementById('scramStatus').textContent = '';
+      resetScramble();
+    }
+
+    function resetScramble() {
+      scramPicked = [];
+      const letters = scramTarget.w.toLowerCase().split('').map((ch, idx) => ({ ch, idx, used: false }));
+      letters.sort(() => 0.5 - Math.random());
+      window._scramLetters = letters;
+      renderScramble();
+    }
+
+    function renderScramble() {
+      const slots = document.getElementById('scramSlots');
+      const bank = document.getElementById('scramBank');
+      slots.innerHTML = ''; bank.innerHTML = '';
+
+      scramPicked.forEach((item, pos) => {
+        const b = document.createElement('button');
+        b.className = 'char-btn slot';
+        b.textContent = item.ch;
+        b.onclick = () => {
+          item.used = false;
+          scramPicked.splice(pos, 1);
+          renderScramble();
+        };
+        slots.appendChild(b);
+      });
+
+      window._scramLetters.forEach(item => {
+        if (item.used) return;
+        const b = document.createElement('button');
+        b.className = 'char-btn';
+        b.textContent = item.ch;
+        b.onclick = () => {
+          item.used = true;
+          scramPicked.push(item);
+          renderScramble();
+          checkScramble();
+        };
+        bank.appendChild(b);
+      });
+    }
+
+    function checkScramble() {
+      const attempt = scramPicked.map(x => x.ch).join('');
+      const target = scramTarget.w.toLowerCase();
+      if (attempt.length === target.length) {
+        const st = document.getElementById('scramStatus');
+        if (attempt === target) {
+          st.style.color = '#34d399';
+          st.textContent = `🎉 Tuyệt vời! "${scramTarget.w}"`;
+          speak(scramTarget.w);
+        } else {
+          st.style.color = '#f87171';
+          st.textContent = 'Chưa đúng thứ tự, bấm chữ ở trên để xếp lại nhé!';
+        }
+      }
+    }
+
+    // ==================== NGỮ PHÁP IELTS ====================
+    const GRAMMAR_DATA = [
+      {
+        topic: "Mệnh đề quan hệ rút gọn",
+        desc: "Dùng V-ing cho nghĩa chủ động và V3/ed cho nghĩa bị động để rút gọn câu, giúp bài Writing Band 7.0+ súc tích và học thuật hơn.",
+        formula: "N + V-ing (chủ động) | N + V3/ed (bị động)",
+        ex: "Policies implemented by the government have reduced emissions.",
+        questions: [
+          { q: "The data _______ in the chart illustrates global energy consumption from 2000 to 2020.", opts: ["presenting", "presented", "presents", "was presented"], ans: 1, exp: "Dữ liệu 'được trình bày' (bị động) nên rút gọn mệnh đề quan hệ bằng quá khứ phân từ 'presented'." },
+          { q: "Students _______ in extracurricular activities often develop stronger leadership skills.", opts: ["participating", "participated", "participate", "are participating"], ans: 0, exp: "Sinh viên 'chủ động tham gia' nên dùng hiện tại phân từ 'participating'." }
+        ]
+      },
+      {
+        topic: "Đảo ngữ ăn điểm Writing",
+        desc: "Đưa trạng từ phủ định lên đầu câu và đảo trợ động từ lên trước chủ ngữ để nhấn mạnh lập luận trong IELTS Writing Task 2.",
+        formula: "Not only + Aux + S + V, but S + also + V",
+        ex: "Not only does renewable energy cut emissions, but it also creates new jobs.",
+        questions: [
+          { q: "Not only _______ air pollution, but public transport also alleviates traffic congestion.", opts: ["it reduces", "does it reduce", "it does reduce", "reduces it"], ans: 1, exp: "Sau 'Not only' đầu câu phải đảo trợ động từ 'does' lên trước chủ ngữ 'it' + V nguyên thể." },
+          { q: "Under no circumstances _______ allowed to plagiarize academic work.", opts: ["students are", "are students", "students were", "do students"], ans: 1, exp: "Cụm phủ định 'Under no circumstances' đứng đầu câu bắt buộc đảo ngữ: 'are students'." }
+        ]
+      },
+      {
+        topic: "Bị động khách quan",
+        desc: "Dùng để trích dẫn quan điểm phổ biến một cách khách quan trong Writing Task 2 thay vì dùng 'People think' hay 'I think'.",
+        formula: "It is widely believed that + S + V  |  S + is/are thought to + V",
+        ex: "It is widely acknowledged that early education shapes cognitive development.",
+        questions: [
+          { q: "Global temperatures _______ to rise significantly over the next decade.", opts: ["are projected", "project", "projecting", "have projected"], ans: 0, exp: "Cấu trúc bị động khách quan: S + are projected + to V (được dự báo sẽ...)." }
+        ]
+      }
+    ];
+
+    let curGramTopic = 0, curGramQ = 0;
+    function initGrammar() {
+      const nav = document.getElementById('grammarTopicsNav');
+      nav.innerHTML = '';
+      GRAMMAR_DATA.forEach((g, idx) => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (idx === 0 ? ' active' : '');
+        b.textContent = g.topic;
+        b.onclick = () => {
+          document.querySelectorAll('#grammarTopicsNav .pill').forEach(p => p.classList.remove('active'));
+          b.classList.add('active');
+          curGramTopic = idx; curGramQ = 0;
+          renderGrammar();
+        };
+        nav.appendChild(b);
+      });
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      const t = GRAMMAR_DATA[curGramTopic];
+      const q = t.questions[curGramQ];
+      document.getElementById('gramTitle').textContent = t.topic;
+      document.getElementById('gramDesc').textContent = t.desc;
+      document.getElementById('gramFormula').textContent = t.formula;
+      document.getElementById('gramExample').textContent = 'VD: ' + t.ex;
+      document.getElementById('gramQuestion').textContent = q.q;
+      const exp = document.getElementById('gramExplain');
+      exp.style.display = 'none';
+      exp.textContent = '💡 Giải thích: ' + q.exp;
+
+      const box = document.getElementById('gramOptions');
+      box.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        b.onclick = () => {
+          document.querySelectorAll('#gramOptions .opt-btn').forEach(x => x.disabled = true);
+          if (i === q.ans) b.classList.add('correct');
+          else {
+            b.classList.add('wrong');
+            document.querySelectorAll('#gramOptions .opt-btn')[q.ans].classList.add('correct');
+          }
+          exp.style.display = 'block';
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function nextGrammarQuestion() {
+      const t = GRAMMAR_DATA[curGramTopic];
+      curGramQ = (curGramQ + 1) % t.questions.length;
+      renderGrammar();
+    }
+
+    // ==================== 4 KỸ NĂNG IELTS ====================
+    function switchSkill(skill, btn) {
+      document.querySelectorAll('#sec-skills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      ['listening', 'reading', 'speaking', 'writing'].forEach(s => {
+        document.getElementById('skill-' + s).style.display = (s === skill) ? 'block' : 'none';
+      });
+    }
+
+    // 1. LISTENING DATA
+    const LISTEN_DATA = [
+      {
+        title: "Bài 1: University Library Orientation",
+        script: "Welcome to the central university library. Our main collection is located on the second floor, where students can borrow up to ten books for a period of three weeks. Please note that the quiet study zone on the fourth floor requires strict silence, and mobile phones must be switched to silent mode before entering.",
+        qs: [
+          { q: "1. Where is the main book collection located?", ans: "second floor" },
+          { q: "2. How many books can students borrow at once? (viết chữ hoặc số)", ans: "ten" },
+          { q: "3. Which floor is the quiet study zone on?", ans: "fourth floor" }
+        ]
+      },
+      {
+        title: "Bài 2: Urban Vertical Farming",
+        script: "Vertical farming is revolutionizing urban agriculture by growing crops in stacked layers indoors. Using hydroponic systems, these farms consume ninety percent less water than traditional agriculture while eliminating the need for chemical pesticides.",
+        qs: [
+          { q: "1. Vertical farming grows crops in _______ layers indoors.", ans: "stacked" },
+          { q: "2. Hydroponic systems consume _______ percent less water.", ans: "ninety" }
+        ]
+      }
+    ];
+
+    let curListen = 0;
+    function initListening() {
+      const sel = document.getElementById('listenSelect');
+      LISTEN_DATA.forEach((item, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = item.title;
+        sel.appendChild(opt);
+      });
+      loadListening(0);
+    }
+
+    function loadListening(idx) {
+      curListen = idx;
+      const item = LISTEN_DATA[idx];
+      document.getElementById('listenTranscript').style.display = 'none';
+      document.getElementById('listenTranscript').textContent = item.script;
+      const box = document.getElementById('listenQuestions');
+      box.innerHTML = '';
+      item.qs.forEach((q, i) => {
+        box.innerHTML += `
+          <div style="margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:600; margin-bottom:5px;">${q.q}</div>
+            <input type="text" id="lq_${i}" placeholder="Nhập từ nghe được..." />
+            <div id="lfb_${i}" style="font-size:12px; margin-top:4px; font-weight:700;"></div>
+          </div>`;
+      });
+    }
+
+    function playListening(rate) { speak(LISTEN_DATA[curListen].script, rate); }
+    function toggleTranscript() {
+      const el = document.getElementById('listenTranscript');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+    function checkListening() {
+      LISTEN_DATA[curListen].qs.forEach((q, i) => {
+        const val = document.getElementById(`lq_${i}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`lfb_${i}`);
+        if (val.includes(q.ans.toLowerCase())) {
+          fb.style.color = '#34d399'; fb.textContent = `✓ Chính xác (${q.ans})`;
+        } else {
+          fb.style.color = '#f87171'; fb.textContent = `✗ Đáp án: ${q.ans}`;
+        }
+      });
+    }
+
+    // 2. READING DATA
+    const READ_DATA = [
+      {
+        title: "Passage 1: The Rise of Remote Work",
+        text: "Over the past decade, advancements in cloud computing and high-speed internet have enabled millions of employees to work outside traditional office environments. While many corporations initially feared that remote work would lead to a decline in productivity, several longitudinal studies conducted between 2020 and 2025 revealed that output actually increased by an average of 13 percent. However, psychologists warn that prolonged isolation from colleagues can weaken team cohesion and negatively impact mental well-being.",
+        qs: [
+          { q: "1. Companies initially believed remote work would reduce employee productivity.", ans: "TRUE", exp: "Đoạn văn nêu rõ: 'many corporations initially feared that remote work would lead to a decline in productivity'." },
+          { q: "2. Remote workers earn higher salaries than office workers.", ans: "NOT GIVEN", exp: "Bài đọc chỉ nhắc đến năng suất (output) và sức khỏe tinh thần, không đề cập đến mức lương." },
+          { q: "3. Working remotely for a long time has no negative effects on mental health.", ans: "FALSE", exp: "Trái ngược với bài đọc: 'prolonged isolation... can negatively impact mental well-being'." }
+        ]
+      }
+    ];
+
+    function initReading() {
+      const sel = document.getElementById('readSelect');
+      READ_DATA.forEach((r, i) => {
+        const o = document.createElement('option');
+        o.value = i; o.textContent = r.title;
+        sel.appendChild(o);
+      });
+      loadReading(0);
+    }
+
+    function loadReading(idx) {
+      const r = READ_DATA[idx];
+      document.getElementById('readPassage').textContent = r.text;
+      const box = document.getElementById('readQuestions');
+      box.innerHTML = '';
+      r.qs.forEach((q, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '14px';
+        div.innerHTML = `<div style="font-size:14px; font-weight:600; margin-bottom:8px;">${q.q}</div>`;
+        ['TRUE', 'FALSE', 'NOT GIVEN'].forEach(choice => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.style.display = 'inline-block';
+          btn.style.width = '32%';
+          btn.style.marginRight = '1%';
+          btn.style.textAlign = 'center';
+          btn.style.padding = '10px 4px';
+          btn.textContent = choice;
+          btn.onclick = () => {
+            div.querySelectorAll('button').forEach(b => b.disabled = true);
+            if (choice === q.ans) btn.classList.add('correct');
+            else btn.classList.add('wrong');
+            expDiv.style.display = 'block';
+          };
+          div.appendChild(btn);
+        });
+        const expDiv = document.createElement('div');
+        expDiv.className = 'explain-box';
+        expDiv.textContent = `Đáp án: ${q.ans} — ${q.exp}`;
+        div.appendChild(expDiv);
+        box.appendChild(div);
+      });
+    }
+
+    // 3. SPEAKING & RECORDER
+    const SPEAK_DATA = [
+      {
+        prompt: "Part 1: Do you prefer studying alone or with other people? Why?",
+        ideas: "• Từ vựng: self-paced (tự điều chỉnh tốc độ), minimize distractions (giảm xao nhãng), exchange perspectives (trao đổi góc nhìn).\n• Gợi ý trả lời: Nêu rõ lựa chọn + 2 lý do + ví dụ cụ thể khi ôn thi."
+      },
+      {
+        prompt: "Part 2: Describe a piece of technology that you find useful for your studies.\nYou should say:\n- What it is\n- How often you use it\n- What features it has\nAnd explain why it helps you study effectively.",
+        ideas: "• Từ vựng: indispensable tool (công cụ không thể thiếu), streamline my workflow (tối ưu quy trình học), retain information (ghi nhớ thông tin).\n• Cấu trúc: Mở bài giới thiệu thiết bị -> Quá khứ bắt đầu dùng -> Các tính năng chính -> Cảm nhận tổng kết."
+      },
+      {
+        prompt: "Part 3: How do you think artificial intelligence will change education in the next ten years?",
+        ideas: "• Từ vựng: personalized curriculum (lộ trình học cá nhân hóa), automated feedback (phản hồi tự động), irreplaceable human touch (yếu tố con người không thể thay thế).\n• Gợi ý: Phân tích cả lợi ích (cá nhân hóa) và thách thức (sự phụ thuộc vào công nghệ)."
+      }
+    ];
+
+    let speakTimerInt = null;
+    function loadSpeaking(idx) {
+      document.getElementById('speakPrompt').innerText = SPEAK_DATA[idx].prompt;
+      const ideas = document.getElementById('speakIdeas');
+      ideas.style.display = 'none';
+      ideas.innerText = SPEAK_DATA[idx].ideas;
+    }
+    function toggleSpeakIdeas() {
+      const el = document.getElementById('speakIdeas');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+    function startSpeakTimer(sec) {
+      clearInterval(speakTimerInt);
+      let rem = sec;
+      const disp = document.getElementById('speakTimer');
+      const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+      disp.textContent = fmt(rem);
+      speakTimerInt = setInterval(() => {
+        rem--;
+        disp.textContent = fmt(rem);
+        if (rem <= 0) { clearInterval(speakTimerInt); disp.textContent = "Hết giờ!"; }
+      }, 1000);
+    }
+
+    let mediaRecorder, audioChunks = [];
+    async function startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/mp4' });
+          const url = URL.createObjectURL(blob);
+          const audio = document.getElementById('audioPlayback');
+          audio.src = url;
+          audio.style.display = 'block';
+        };
+        mediaRecorder.start();
+        document.getElementById('btnRecStart').disabled = true;
+        document.getElementById('btnRecStart').textContent = '🎙️ Đang ghi âm...';
+        document.getElementById('btnRecStop').disabled = false;
+      } catch (err) {
+        alert("Trình duyệt chưa được cấp quyền Micro. Hãy vào Cài đặt Safari trên iPhone để bật quyền Micro cho trang web này.");
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+        document.getElementById('btnRecStart').disabled = false;
+        document.getElementById('btnRecStart').textContent = '🔴 Ghi âm lại';
+        document.getElementById('btnRecStop').disabled = true;
+      }
+    }
+
+    // 4. WRITING DATA
+    const WRITE_DATA = [
+      {
+        prompt: "Writing Task 1: The chart below shows the percentage of households with internet access in three countries between 2010 and 2025. Summarize the information by selecting and reporting the main features.",
+        sample: "【Dàn ý chuẩn 4 đoạn】\n1. Introduction: Paraphrase đề bài (illustrates the proportion of homes connected to the internet...).\n2. Overview: Nêu 2 đặc điểm nổi bật nhất (xu hướng tăng mạnh ở cả 3 quốc gia; Country A luôn dẫn đầu).\n3. Body 1: Số liệu giai đoạn nửa đầu (2010–2017).\n4. Body 2: Số liệu giai đoạn sau (2018–2025) và sự thu hẹp khoảng cách.\n\n【Từ vựng ăn điểm】\n• witnessed a dramatic surge (chứng kiến sự tăng vọt)\n• remained the frontrunner (duy trì vị trí dẫn đầu)\n• narrowed the gap considerably (thu hẹp khoảng cách đáng kể)"
+      },
+      {
+        prompt: "Writing Task 2: Some people believe that online learning will completely replace traditional classrooms in the future. To what extent do you agree or disagree?",
+        sample: "【Bài mẫu tham khảo Band 8.0】\nWhile digital education has experienced unprecedented growth in recent years, I firmly disagree with the notion that virtual platforms will entirely supersede traditional brick-and-mortar classrooms.\n\nAdmittedly, online learning offers remarkable flexibility and accessibility. Students from remote areas can access lectures from prestigious institutions without geographical barriers, while self-paced modules allow learners to revisit complex concepts.\n\nNevertheless, physical classrooms play an indispensable role in holistic human development. Face-to-face interaction fosters essential interpersonal skills, teamwork, and immediate mentorship from educators—elements that cannot be fully replicated through a screen.\n\nIn conclusion, although e-learning serves as a powerful complement to modern education, traditional schools will remain irreplaceable."
+      }
+    ];
+
+    function loadWriting(idx) {
+      document.getElementById('writePrompt').textContent = WRITE_DATA[idx].prompt;
+      const s = document.getElementById('writeSample');
+      s.style.display = 'none';
+      s.innerText = WRITE_DATA[idx].sample;
+    }
+    function countWords() {
+      const txt = document.getElementById('writeArea').value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('wordCounter').textContent = `${count} từ`;
+    }
+    function toggleSampleEssay() {
+      const el = document.getElementById('writeSample');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // ==================== QUẢN LÝ KHO TỪ & NAVIGATION ====================
+    function addNewVocab() {
+      const w = document.getElementById('newW').value.trim();
+      const p = document.getElementById('newP').value.trim();
+      const m = document.getElementById('newM').value.trim();
+      const ex = document.getElementById('newE').value.trim();
+      if (!w || !m) return alert("Cần nhập ít nhất Từ vựng và Nghĩa!");
+      const gap = ex ? ex.replace(new RegExp(w, 'gi'), '_______') : '';
+      vocabList.unshift({ id: Date.now(), w, p, m, ex, gap, ok: false });
+      saveVocab();
+      renderManageList();
+      ['newW', 'newP', 'newM', 'newE'].forEach(id => document.getElementById(id).value = '');
+      alert(`Đã thêm từ "${w}"!`);
+    }
+
+    function renderManageList() {
+      const box = document.getElementById('manageList');
+      box.innerHTML = '';
+      vocabList.forEach(v => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.style.padding = '12px 14px';
+        div.style.marginBottom = '8px';
+        div.style.display = 'flex';
+        div.style.justifyContent = 'space-between';
+        div.style.alignItems = 'center';
+        div.innerHTML = `
+          <div onclick="speak('${v.w.replace(/'/g, "\\'")}')">
+            <div style="font-weight:700; font-size:15px;">${v.w} <span style="font-size:12px; color:#60a5fa; font-weight:400;">${v.p || ''}</span></div>
+            <div style="font-size:13px; color:var(--muted);">${v.m}</div>
+          </div>
+          <button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="delVocab(${v.id})">Xóa</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function delVocab(id) {
+      vocabList = vocabList.filter(v => v.id !== id);
+      saveVocab();
+      renderManageList();
+    }
+
+    function backupData() {
+      navigator.clipboard.writeText(JSON.stringify(vocabList)).then(() => {
+        alert("Đã copy mã sao lưu vào bộ nhớ tạm! Bạn có thể dán vào Ghi chú iPhone để lưu.");
+      });
+    }
+
+    function restoreData() {
+      const raw = prompt("Dán mã sao lưu của bạn vào đây:");
+      if (!raw) return;
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) { vocabList = arr; saveVocab(); renderManageList(); alert("Khôi phục thành công!"); }
+      } catch { alert("Mã không hợp lệ!"); }
+    }
+
+    function switchMainTab(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + name).classList.add('active');
+      btn.classList.add('active');
+      if (name === 'vocab') renderFlashcard();
+      if (name === 'manage') renderManageList();
+    }
+
+    // Khởi tạo toàn bộ ứng dụng
+    saveVocab();
+    renderFlashcard();
+    initGrammar();
+    initListening();
+    initReading();
+    loadSpeaking(0);
+    loadWriting(0);
+  </script>
+</body>
+</html>
