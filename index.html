@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="IELTS Foundation" />
+  <meta name="apple-mobile-web-app-title" content="IELTS Sim 4.5+" />
   <meta name="theme-color" content="#0b1120" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='62' font-family='Arial, sans-serif' font-size='32' font-weight='bold' fill='white' text-anchor='middle'>4.5+</text></svg>" />
-  <title>IELTS Foundation 4.0 - 5.5</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='62' font-family='Arial, sans-serif' font-size='30' font-weight='bold' fill='white' text-anchor='middle'>IELTS</text></svg>" />
+  <title>IELTS Computer Simulator & Analytics</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -21,6 +21,7 @@
       --warning: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --ielts-bar: #1e293b;
       --safe-top: env(safe-area-inset-top, 20px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
@@ -43,11 +44,11 @@
     }
 
     header {
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -57,17 +58,33 @@
     }
 
     header h1 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       background: linear-gradient(135deg, #60a5fa, #34d399);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
+    .header-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .streak-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
     .badge {
       background: var(--surface-2);
       color: #34d399;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
@@ -75,8 +92,8 @@
     }
 
     main {
-      padding: 16px;
-      max-width: 540px;
+      padding: 14px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
@@ -84,23 +101,12 @@
     .section.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    .topic-bar-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-
     .sub-nav {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .sub-nav::-webkit-scrollbar { display: none; }
@@ -109,9 +115,9 @@
       background: var(--surface);
       color: var(--muted);
       border: 1px solid rgba(255,255,255,0.08);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 20px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -128,17 +134,17 @@
 
     .card {
       background: var(--surface);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
       border: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .btn {
       border: none;
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -156,123 +162,440 @@
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Flashcard 3D */
-    .fc-scene { height: 295px; perspective: 1000px; margin-bottom: 16px; cursor: pointer; }
+    /* ==================== GIAO DIỆN PHÒNG THI IELTS COMPUTER-DELIVERED ==================== */
+    .ielts-exam-shell {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .ielts-top-bar {
+      background: #1e293b;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #3b82f6;
+      font-size: 12px;
+    }
+
+    .ielts-candidate-id {
+      color: #cbd5e1;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ielts-clock {
+      background: #0f172a;
+      color: #fbbf24;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .ielts-split-pane {
+      padding: 14px;
+    }
+
+    .ielts-passage-pane {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      user-select: text;
+      border-left: 4px solid #2563eb;
+    }
+
+    .ielts-question-pane {
+      background: #151e32;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .ielts-palette {
+      background: #1e293b;
+      padding: 8px 14px;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+
+    .q-num-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .q-num-box.answered { background: #2563eb; color: #fff; border-color: #60a5fa; }
+    .q-num-box.correct { background: #10b981; color: #fff; border-color: #34d399; }
+    .q-num-box.wrong { background: #ef4444; color: #fff; border-color: #f87171; }
+
+    /* ==================== FLASHCARD & GAMES ==================== */
+    .fc-scene { height: 280px; perspective: 1000px; margin-bottom: 14px; cursor: pointer; }
     .fc-inner { width: 100%; height: 100%; position: relative; transition: transform 0.5s; transform-style: preserve-3d; }
     .fc-inner.flipped { transform: rotateY(180deg); }
     .fc-face {
       position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      background: var(--surface); border-radius: 22px; padding: 22px;
+      background: var(--surface); border-radius: 20px; padding: 20px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
       border: 1px solid rgba(255,255,255,0.1);
     }
     .fc-back { transform: rotateY(180deg); background: linear-gradient(145deg, #1e293b, #0f172a); border-color: rgba(59,130,246,0.4); }
     .speak-btn {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%;
       background: rgba(59,130,246,0.2); color: #60a5fa; border: none; font-size: 16px; cursor: pointer;
     }
-
     .topic-chip {
       position: absolute; bottom: 14px; font-size: 11px; padding: 4px 10px;
       border-radius: 10px; background: rgba(52, 211, 153, 0.15); color: #6ee7b7; font-weight: 700;
     }
 
-    /* Game: Match Mania */
-    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .match-tile {
       background: var(--surface-2); border: 1px solid rgba(255,255,255,0.1);
-      padding: 14px 10px; border-radius: 14px; text-align: center; font-size: 14px; font-weight: 600;
-      min-height: 58px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      padding: 12px 8px; border-radius: 12px; text-align: center; font-size: 13.5px; font-weight: 600;
+      min-height: 54px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .match-tile.selected { border-color: var(--primary); background: rgba(59,130,246,0.25); color: #93c5fd; }
     .match-tile.matched { opacity: 0.25; pointer-events: none; border-color: var(--success); }
     .match-tile.wrong { border-color: var(--danger); background: rgba(239,68,68,0.25); }
 
-    /* Game: Scramble */
-    .letter-bank, .answer-slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; min-height: 44px; }
+    .letter-bank, .answer-slots { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 12px 0; min-height: 42px; }
     .char-btn {
-      width: 38px; height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
-      background: var(--surface-2); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
-      text-transform: uppercase;
+      width: 36px; height: 40px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.15);
+      background: var(--surface-2); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; text-transform: uppercase;
     }
     .char-btn.slot { background: rgba(59,130,246,0.25); border-color: var(--primary); }
 
-    /* Options & Inputs */
     .opt-btn {
-      width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px;
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 11px;
       background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08);
-      color: var(--text); font-size: 14px; font-weight: 500; margin-bottom: 8px; cursor: pointer;
+      color: var(--text); font-size: 13.5px; font-weight: 500; margin-bottom: 8px; cursor: pointer;
     }
     .opt-btn.correct { background: rgba(16,185,129,0.25); border-color: var(--success); color: #34d399; }
     .opt-btn.wrong { background: rgba(239,68,68,0.25); border-color: var(--danger); color: #f87171; }
 
     input, textarea, select {
-      width: 100%; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; user-select: text;
+      width: 100%; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; outline: none; user-select: text;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
 
-    /* Reading & Passage */
-    .passage-box {
-      background: rgba(0,0,0,0.25); padding: 14px; border-radius: 14px; font-size: 14px;
-      line-height: 1.65; color: #e2e8f0; max-height: 250px; overflow-y: auto; margin-bottom: 14px;
-      user-select: text; border-left: 3px solid var(--primary);
-    }
-
     .explain-box {
-      margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(59,130,246,0.12);
-      border: 1px solid rgba(59,130,246,0.25); font-size: 13px; line-height: 1.55; color: #93c5fd; display: none;
+      margin-top: 10px; padding: 11px; border-radius: 11px; background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25); font-size: 12.5px; line-height: 1.5; color: #93c5fd; display: none;
     }
 
     .frame-box {
       background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(16, 185, 129, 0.4);
-      padding: 12px; border-radius: 12px; font-size: 13px; line-height: 1.55; color: #a7f3d0; margin-bottom: 12px;
+      padding: 11px; border-radius: 11px; font-size: 12.5px; line-height: 1.5; color: #a7f3d0; margin-bottom: 10px;
     }
 
-    /* Grammar Theory */
     .grammar-formula {
       background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3);
-      padding: 10px 12px; border-radius: 10px; font-family: monospace; font-size: 13px; color: #ddd6fe; margin: 8px 0;
+      padding: 9px 11px; border-radius: 9px; font-family: monospace; font-size: 12.5px; color: #ddd6fe; margin: 8px 0;
     }
 
-    /* Speaking Timer */
-    .timer-display {
-      font-size: 36px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
-      color: #60a5fa; margin: 10px 0;
+    /* ==================== TỔNG QUAN & BIỂU ĐỒ TỨ GIÁC ==================== */
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0;
     }
 
-    /* Bottom Nav */
+    .error-bar-row {
+      margin-bottom: 10px;
+    }
+    .error-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .error-track {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .error-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+
+    /* Bottom Nav (5 Tabs) */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(255,255,255,0.08);
       display: flex; justify-content: space-around;
-      padding-top: 10px; padding-bottom: calc(10px + var(--safe-bottom)); z-index: 40;
+      padding-top: 9px; padding-bottom: calc(9px + var(--safe-bottom)); z-index: 40;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
-      align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; width: 25%;
+      align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; cursor: pointer; width: 20%;
     }
     .nav-btn.active { color: #60a5fa; }
-    .nav-btn span:first-child { font-size: 20px; }
+    .nav-btn span:first-child { font-size: 19px; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>IELTS Foundation 4.5+</h1>
-    <div class="badge" id="streakBadge">Thuộc: 0/0</div>
+    <h1>IELTS 4.5+ Sim</h1>
+    <div class="header-badges">
+      <div class="streak-pill" id="streakDisplay">🔥 1 ngày</div>
+      <div class="badge" id="vocabBadge">Thuộc: 0/25</div>
+    </div>
   </header>
 
   <main>
-    <!-- ==================== TAB 1: TỪ VỰNG CỐT LÕI & GAME ==================== -->
-    <section id="sec-vocab" class="section active">
-      <div class="topic-bar-label">
-        <span>Chọn chủ đề (Band 4.0 – 5.5)</span>
-        <span id="topicProgressText" style="color:#34d399;">Tất cả</span>
-      </div>
-      <div class="sub-nav" id="topicNav" style="margin-bottom:8px;"></div>
+    <!-- ==================== TAB 1: TỔNG QUAN & TỨ GIÁC 4 KỸ NĂNG ==================== -->
+    <section id="sec-overview" class="section active">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="font-size:16px; color:#60a5fa;">📊 Sơ đồ Tứ giác 4 Kỹ năng</h3>
+          <span id="overallBandBadge" style="background:rgba(59,130,246,0.2); color:#93c5fd; padding:4px 10px; border-radius:12px; font-size:12px; font-weight:800;">Overall: 4.5</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Tự động cập nhật khi bạn luyện tập hoặc chỉnh sửa mức Band hiện tại bên dưới:</p>
 
+        <div class="radar-wrap">
+          <svg id="quadChart" width="290" height="250" viewBox="0 0 290 250"></svg>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div style="background:var(--surface-2); padding:10px; border-radius:12px;">
+            <div style="font-size:11px; color:var(--muted);">🎧 Listening</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <strong id="scoreL" style="color:#60a5fa; font-size:16px;">4.5</strong>
+              <div>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('L', -0.5)">-</button>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('L', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--surface-2); padding:10px; border-radius:12px;">
+            <div style="font-size:11px; color:var(--muted);">📖 Reading</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <strong id="scoreR" style="color:#34d399; font-size:16px;">4.5</strong>
+              <div>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('R', -0.5)">-</button>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('R', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--surface-2); padding:10px; border-radius:12px;">
+            <div style="font-size:11px; color:var(--muted);">🎙️ Speaking</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <strong id="scoreS" style="color:#c084fc; font-size:16px;">4.0</strong>
+              <div>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('S', -0.5)">-</button>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('S', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--surface-2); padding:10px; border-radius:12px;">
+            <div style="font-size:11px; color:var(--muted);">✍️ Writing</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <strong id="scoreW" style="color:#fbbf24; font-size:16px;">4.0</strong>
+              <div>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('W', -0.5)">-</button>
+                <button class="pill" style="padding:2px 8px;" onclick="adjustBand('W', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHÂN TÍCH LỖI SAI HÀNG TUẦN -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="font-size:15px; color:#f87171;">🩺 Chẩn đoán lỗi sai trong tuần</h3>
+          <button style="background:none; border:none; color:var(--muted); font-size:11px; text-decoration:underline; cursor:pointer;" onclick="resetWeeklyErrors()">Làm mới tuần</button>
+        </div>
+        <div id="weeklyErrorBars"></div>
+        <div id="weeklyDiagnosisBox" style="margin-top:12px; padding:12px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); font-size:13px; line-height:1.55; color:#fde68a;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 4 KỸ NĂNG (GIAO DIỆN PHÒNG THI IELTS) ==================== -->
+    <section id="sec-skills" class="section">
+      <div class="sub-nav">
+        <button class="pill active" onclick="switchSkill('listening', this)">🎧 Listening</button>
+        <button class="pill" onclick="switchSkill('reading', this)">📖 Reading</button>
+        <button class="pill" onclick="switchSkill('speaking', this)">🎙️ Speaking</button>
+        <button class="pill" onclick="switchSkill('writing', this)">✍️ Writing</button>
+      </div>
+
+      <!-- 2.1 LISTENING (IELTS ON COMPUTER UI) -->
+      <div id="skill-listening">
+        <div class="ielts-exam-shell">
+          <div class="ielts-top-bar">
+            <div class="ielts-candidate-id">🎧 IELTS Listening • Part 1</div>
+            <div class="ielts-clock" id="listenClock">10:00</div>
+          </div>
+          <div class="ielts-split-pane">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <select id="listenSelect" style="padding:8px 10px; font-size:12.5px;" onchange="loadListening(this.value)"></select>
+              <button class="btn btn-secondary" style="width:auto; padding:8px 12px; font-size:12px;" onclick="startExamClock('listenClock', 600)">⏱️ Bấm giờ</button>
+            </div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <button class="btn btn-primary" onclick="playListening(0.9)">▶️ Nghe chuẩn</button>
+              <button class="btn btn-secondary" onclick="playListening(0.72)">🐢 Nghe chậm</button>
+            </div>
+            <div class="ielts-question-pane">
+              <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; font-weight:700; margin-bottom:8px;">Complete the notes below. Write ONE WORD AND/OR A NUMBER.</div>
+              <div id="listenQuestions"></div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <button class="btn btn-success" onclick="checkListening()">Nộp bài & Chấm điểm</button>
+              <button class="btn btn-secondary" onclick="toggleTranscript()">👁️ Audio Script</button>
+            </div>
+            <div id="listenTranscript" class="ielts-passage-pane" style="display:none; margin-top:10px;"></div>
+          </div>
+          <div class="ielts-palette" id="listenPalette"></div>
+        </div>
+      </div>
+
+      <!-- 2.2 READING (IELTS ON COMPUTER SPLIT SCREEN) -->
+      <div id="skill-reading" style="display:none;">
+        <div class="ielts-exam-shell">
+          <div class="ielts-top-bar">
+            <div class="ielts-candidate-id">📖 Academic Reading • Passage 1</div>
+            <div class="ielts-clock" id="readClock">20:00</div>
+          </div>
+          <div class="ielts-split-pane">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <select id="readSelect" style="padding:8px 10px; font-size:12.5px;" onchange="loadReading(this.value)"></select>
+              <button class="btn btn-secondary" style="width:auto; padding:8px 12px; font-size:12px;" onclick="startExamClock('readClock', 1200)">⏱️ 20p</button>
+            </div>
+            <div style="font-size:11px; color:#60a5fa; font-weight:700; margin-bottom:4px;">READING PASSAGE (Kéo xuống để đọc hết bài):</div>
+            <div class="ielts-passage-pane" id="readPassage"></div>
+            <div id="readVocabNote" class="frame-box" style="font-size:12px;"></div>
+            <div class="ielts-question-pane">
+              <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; font-weight:700; margin-bottom:8px;">Do the following statements agree with the information in the passage?</div>
+              <div id="readQuestions"></div>
+            </div>
+          </div>
+          <div class="ielts-palette" id="readPalette"></div>
+        </div>
+      </div>
+
+      <!-- 2.3 SPEAKING (IELTS EXAMINER SIMULATOR) -->
+      <div id="skill-speaking" style="display:none;">
+        <div class="ielts-exam-shell">
+          <div class="ielts-top-bar">
+            <div class="ielts-candidate-id">🎙️ Speaking Test • Examiner Room</div>
+            <div class="ielts-clock" id="speakTimer">01:00</div>
+          </div>
+          <div class="ielts-split-pane">
+            <select id="speakPartSelect" style="margin-bottom:10px;" onchange="loadSpeaking(this.value)">
+              <option value="0">Part 1: Học tập & Trường lớp (45s)</option>
+              <option value="1">Part 1: Quê hương Hometown (45s)</option>
+              <option value="2">Part 1: Sở thích & Thời gian rảnh (45s)</option>
+              <option value="3">Part 2: Cue Card - Nơi học tập yêu thích (2p)</option>
+            </select>
+
+            <div style="background:#f8fafc; color:#0f172a; padding:14px; border-radius:10px; border-left:4px solid #8b5cf6; margin-bottom:10px;">
+              <div style="font-size:11px; font-weight:800; color:#6d28d9; margin-bottom:4px;">EXAMINER PROMPT / CUE CARD:</div>
+              <div id="speakPrompt" style="font-size:14.5px; font-weight:700; line-height:1.5; margin-bottom:8px;"></div>
+              <button class="btn btn-primary" style="padding:6px 12px; font-size:12px; width:auto;" onclick="speak(document.getElementById('speakPrompt').innerText, 0.88)">🔊 Nghe giám khảo hỏi</button>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:10px;">
+              <button class="btn btn-secondary" onclick="startSpeakTimer(45)">⏱️ 45s Part 1</button>
+              <button class="btn btn-primary" onclick="startSpeakTimer(120)">🎙️ 2p Part 2</button>
+            </div>
+
+            <div class="frame-box" id="speakFrame"></div>
+
+            <div class="grid-2" style="margin-bottom:10px;">
+              <button class="btn btn-danger" id="btnRecStart" onclick="startRecording()">🔴 Ghi âm bài nói</button>
+              <button class="btn btn-secondary" id="btnRecStop" onclick="stopRecording()" disabled>⏹️ Dừng & Nghe</button>
+            </div>
+            <audio id="audioPlayback" controls style="width:100%; margin-bottom:10px; display:none; height:36px;"></audio>
+
+            <div style="background:var(--surface-2); padding:10px; border-radius:10px; margin-bottom:10px;">
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Tự đánh giá sau khi nghe lại bản ghi âm:</div>
+              <div class="grid-2">
+                <button class="btn btn-danger" style="padding:8px; font-size:12px;" onclick="logSpeakingSelfCheck(false)">⚠️ Còn ngập ngừng / sai phát âm</button>
+                <button class="btn btn-success" style="padding:8px; font-size:12px;" onclick="logSpeakingSelfCheck(true)">✅ Trôi chảy, rõ ý</button>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary" onclick="toggleSpeakIdeas()">📝 Xem Câu trả lời mẫu (Band 5.5 - 6.0)</button>
+            <div id="speakIdeas" class="explain-box" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 WRITING (IELTS ON COMPUTER EDITOR) -->
+      <div id="skill-writing" style="display:none;">
+        <div class="ielts-exam-shell">
+          <div class="ielts-top-bar">
+            <div class="ielts-candidate-id">✍️ IELTS Writing • Computer Editor</div>
+            <div class="ielts-clock" id="writeClock">20:00</div>
+          </div>
+          <div class="ielts-split-pane">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <select id="writeSelect" style="padding:8px 10px; font-size:12.5px;" onchange="loadWriting(this.value)">
+                <option value="0">Task 1: Mô tả xu hướng biểu đồ (Min 50 từ)</option>
+                <option value="1">Task 2: Đoạn thân bài - Tự học (Min 60 từ)</option>
+                <option value="2">Task 2: Đoạn thân bài - Smartphone (Min 60 từ)</option>
+              </select>
+              <button class="btn btn-secondary" style="width:auto; padding:8px 12px; font-size:12px;" onclick="startExamClock('writeClock', 1200)">⏱️ 20p</button>
+            </div>
+
+            <div style="background:#f8fafc; color:#0f172a; padding:12px; border-radius:10px; border-left:4px solid #f59e0b; font-size:13.5px; line-height:1.5; margin-bottom:10px;" id="writePrompt"></div>
+            <div class="frame-box" id="writeFrame"></div>
+
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <span style="color:var(--muted);">Khung soạn thảo bài thi:</span>
+              <span id="wordCounter" style="color:#34d399; font-weight:800;">Word Count: 0</span>
+            </div>
+            <textarea id="writeArea" rows="6" placeholder="Type your response here..." oninput="countWords()"></textarea>
+
+            <div class="grid-2" style="margin-top:10px;">
+              <button class="btn btn-success" onclick="checkWritingQuality()">🔍 Kiểm tra & Chấm sơ bộ</button>
+              <button class="btn btn-accent" onclick="toggleSampleEssay()">📝 Bài mẫu Band 6.0</button>
+            </div>
+            <div id="writeFeedbackBox" class="explain-box" style="margin-top:10px;"></div>
+            <div id="writeSample" class="ielts-passage-pane" style="display:none; margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TỪ VỰNG & TRÒ CHƠI THEO CHỦ ĐỀ ==================== -->
+    <section id="sec-vocab" class="section">
+      <div class="sub-nav" id="topicNav" style="margin-bottom:8px;"></div>
       <div class="sub-nav">
         <button class="pill active" onclick="switchVocabMode('flashcard', this)">🗂️ Thẻ từ</button>
         <button class="pill" onclick="switchVocabMode('match', this)">🧩 Nối từ</button>
@@ -280,25 +603,24 @@
         <button class="pill" onclick="switchVocabMode('scramble', this)">🔤 Xếp chữ</button>
       </div>
 
-      <!-- 1.1 Flashcard -->
       <div id="vmode-flashcard">
         <div class="fc-scene" onclick="document.getElementById('fcInner').classList.toggle('flipped')">
           <div class="fc-inner" id="fcInner">
             <div class="fc-face">
-              <span id="fcTag" style="position:absolute; top:16px; left:18px; font-size:11px; padding:4px 10px; border-radius:10px; background:rgba(245,158,11,0.15); color:#fbbf24; font-weight:700;">Đang học</span>
+              <span id="fcTag" style="position:absolute; top:14px; left:16px; font-size:11px; padding:4px 10px; border-radius:10px; background:rgba(245,158,11,0.15); color:#fbbf24; font-weight:700;">Đang học</span>
               <button class="speak-btn" onclick="event.stopPropagation(); speakCurrentFcWord()">🔊</button>
-              <div id="fcWord" style="font-size:30px; font-weight:800; margin-bottom:4px;">improve</div>
-              <div id="fcPos" style="font-size:12px; color:#94a3b8; margin-bottom:4px;">(verb - động từ)</div>
-              <div id="fcPhon" style="font-size:15px; color:#60a5fa; margin-bottom:12px;">/ɪmˈpruːv/</div>
-              <div style="font-size:12px; color:var(--muted);">Chạm để lật xem nghĩa & dịch câu ví dụ</div>
+              <div id="fcWord" style="font-size:28px; font-weight:800; margin-bottom:4px;">improve</div>
+              <div id="fcPos" style="font-size:12px; color:#94a3b8; margin-bottom:4px;">(verb)</div>
+              <div id="fcPhon" style="font-size:15px; color:#60a5fa; margin-bottom:10px;">/ɪmˈpruːv/</div>
+              <div style="font-size:12px; color:var(--muted);">Chạm để lật xem nghĩa & dịch ví dụ</div>
               <span class="topic-chip" id="fcTopicBadge">🎓 Học tập</span>
             </div>
             <div class="fc-face fc-back">
               <button class="speak-btn" onclick="event.stopPropagation(); speakCurrentFcEx()">🗣️</button>
-              <div id="fcMean" style="font-size:22px; font-weight:700; color:#34d399; margin-bottom:12px;">cải thiện, làm tốt hơn</div>
+              <div id="fcMean" style="font-size:21px; font-weight:700; color:#34d399; margin-bottom:12px;">cải thiện</div>
               <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px; width:100%;">
-                <div id="fcEx" style="font-size:14px; color:#f8fafc; line-height:1.45; margin-bottom:6px; font-weight:600;"></div>
-                <div id="fcExVi" style="font-size:13px; color:#94a3b8; line-height:1.4;"></div>
+                <div id="fcEx" style="font-size:13.5px; color:#f8fafc; line-height:1.45; margin-bottom:6px; font-weight:600;"></div>
+                <div id="fcExVi" style="font-size:12.5px; color:#94a3b8; line-height:1.4;"></div>
               </div>
             </div>
           </div>
@@ -310,42 +632,37 @@
         <button class="btn btn-secondary" onclick="nextFlashcard()">Từ tiếp theo ➔</button>
       </div>
 
-      <!-- 1.2 Game Nối từ -->
       <div id="vmode-match" style="display:none;">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-size:13px; color:var(--muted);">Chạm 1 từ tiếng Anh + 1 nghĩa đúng</span>
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:12.5px; color:var(--muted);">Ghép cặp từ & nghĩa đúng</span>
             <span id="matchTimer" style="font-weight:800; color:#34d399;">0s</span>
           </div>
           <div class="match-grid" id="matchGrid"></div>
-          <button class="btn btn-primary" style="margin-top:14px;" onclick="initMatchGame()">🔄 Chơi ván mới</button>
+          <button class="btn btn-primary" style="margin-top:12px;" onclick="initMatchGame()">🔄 Ván mới</button>
         </div>
       </div>
 
-      <!-- 1.3 Game Điền từ ngữ cảnh -->
       <div id="vmode-gapfill" style="display:none;">
         <div class="card">
-          <div style="font-size:12px; color:#60a5fa; font-weight:700; margin-bottom:8px;">CHỌN TỪ ĐÚNG ĐIỀN VÀO CÂU</div>
-          <p id="gapSentence" style="font-size:16px; line-height:1.6; margin-bottom:6px; font-weight:600;"></p>
-          <p id="gapHintVi" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
+          <p id="gapSentence" style="font-size:15.5px; line-height:1.55; margin-bottom:6px; font-weight:600;"></p>
+          <p id="gapHintVi" style="font-size:12.5px; color:var(--muted); margin-bottom:12px;"></p>
           <div id="gapOptions"></div>
-          <div id="gapFeedback" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
-          <button class="btn btn-secondary" style="margin-top:12px;" onclick="initGapGame()">Câu tiếp theo ➔</button>
+          <div id="gapFeedback" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
+          <button class="btn btn-secondary" style="margin-top:10px;" onclick="initGapGame()">Câu tiếp theo ➔</button>
         </div>
       </div>
 
-      <!-- 1.4 Game Xếp chữ -->
       <div id="vmode-scramble" style="display:none;">
         <div class="card" style="text-align:center;">
-          <div style="font-size:12px; color:#c084fc; font-weight:700; margin-bottom:6px;">GHÉP CHỮ CÁI THÀNH TỪ ĐÚNG</div>
-          <div id="scramMeaning" style="font-size:18px; font-weight:700; color:#34d399; margin-bottom:10px;"></div>
+          <div id="scramMeaning" style="font-size:17px; font-weight:700; color:#34d399; margin-bottom:10px;"></div>
           <div style="display:flex; gap:8px; justify-content:center; margin-bottom:8px;">
-            <button class="btn btn-secondary" style="width:auto; padding:7px 12px; font-size:12px;" onclick="speak(scramTarget.w)">🔊 Nghe từ</button>
-            <button class="btn btn-secondary" style="width:auto; padding:7px 12px; font-size:12px; color:#fbbf24;" onclick="hintScrambleLetter()">💡 Gợi ý 1 chữ</button>
+            <button class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:12px;" onclick="speak(scramTarget.w)">🔊 Nghe từ</button>
+            <button class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:12px; color:#fbbf24;" onclick="hintScrambleLetter()">💡 Gợi ý 1 chữ</button>
           </div>
           <div class="answer-slots" id="scramSlots"></div>
           <div class="letter-bank" id="scramBank"></div>
-          <div id="scramStatus" style="font-weight:700; min-height:22px; margin-bottom:10px;"></div>
+          <div id="scramStatus" style="font-weight:700; min-height:20px; margin-bottom:8px; font-size:13px;"></div>
           <div class="grid-2">
             <button class="btn btn-secondary" onclick="resetScramble()">Xóa xếp lại</button>
             <button class="btn btn-primary" onclick="initScrambleGame()">Từ khác ➔</button>
@@ -354,176 +671,68 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: NGỮ PHÁP NỀN TẢNG 4.0 - 5.5 ==================== -->
+    <!-- ==================== TAB 4: NGỮ PHÁP NỀN TẢNG ==================== -->
     <section id="sec-grammar" class="section">
       <div class="sub-nav" id="grammarTopicsNav"></div>
-
       <div class="card">
-        <h3 id="gramTitle" style="font-size:17px; color:#60a5fa; margin-bottom:8px;"></h3>
-        <p id="gramDesc" style="font-size:13px; color:#cbd5e1; line-height:1.55; margin-bottom:8px;"></p>
+        <h3 id="gramTitle" style="font-size:16px; color:#60a5fa; margin-bottom:6px;"></h3>
+        <p id="gramDesc" style="font-size:13px; color:#cbd5e1; line-height:1.5; margin-bottom:8px;"></p>
         <div class="grammar-formula" id="gramFormula"></div>
-        <p id="gramExample" style="font-size:13px; color:#34d399; line-height:1.45;"></p>
+        <p id="gramExample" style="font-size:13px; color:#34d399;"></p>
       </div>
-
       <div class="card">
-        <div style="font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px;">BÀI TẬP LUYỆN TẬP</div>
-        <p id="gramQuestion" style="font-size:15px; font-weight:600; line-height:1.5; margin-bottom:14px;"></p>
+        <p id="gramQuestion" style="font-size:15px; font-weight:600; line-height:1.5; margin-bottom:12px;"></p>
         <div id="gramOptions"></div>
         <div class="explain-box" id="gramExplain"></div>
-        <button class="btn btn-primary" style="margin-top:12px;" onclick="nextGrammarQuestion()">Câu tiếp theo ➔</button>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="nextGrammarQuestion()">Câu tiếp theo ➔</button>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 4 KỸ NĂNG (ĐỊNH HƯỚNG 4.0 -> 5.5) ==================== -->
-    <section id="sec-skills" class="section">
-      <div class="sub-nav">
-        <button class="pill active" onclick="switchSkill('listening', this)">🎧 Listening</button>
-        <button class="pill" onclick="switchSkill('reading', this)">📖 Reading</button>
-        <button class="pill" onclick="switchSkill('speaking', this)">🎙️ Speaking</button>
-        <button class="pill" onclick="switchSkill('writing', this)">✍️ Writing</button>
-      </div>
-
-      <!-- 3.1 LISTENING PART 1 -->
-      <div id="skill-listening">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-            <span style="font-size:13px; font-weight:700; color:#60a5fa; white-space:nowrap;">Bài nghe Part 1:</span>
-            <select id="listenSelect" style="padding:7px 10px; font-size:12px;" onchange="loadListening(this.value)"></select>
-          </div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <button class="btn btn-primary" onclick="playListening(0.9)">▶️ Tốc độ vừa</button>
-            <button class="btn btn-secondary" onclick="playListening(0.72)">🐢 Nghe chậm (0.72x)</button>
-          </div>
-          <button class="btn btn-danger" style="margin-bottom:14px; padding:8px;" onclick="window.speechSynthesis.cancel()">⏹️ Dừng đọc</button>
-
-          <div id="listenQuestions"></div>
-          <button class="btn btn-success" style="margin-top:8px;" onclick="checkListening()">Kiểm tra đáp án</button>
-          <button class="btn btn-secondary" style="margin-top:8px;" onclick="toggleTranscript()">👁️ Xem Lời thoại & Dịch tiếng Việt</button>
-          <div id="listenTranscript" class="passage-box" style="display:none; margin-top:12px;"></div>
-        </div>
-      </div>
-
-      <!-- 3.2 READING B1 -->
-      <div id="skill-reading" style="display:none;">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-            <span style="font-size:13px; font-weight:700; color:#34d399; white-space:nowrap;">Bài đọc nền tảng:</span>
-            <select id="readSelect" style="padding:7px 10px; font-size:12px;" onchange="loadReading(this.value)"></select>
-          </div>
-          <div class="passage-box" id="readPassage"></div>
-          <div id="readVocabNote" class="frame-box" style="font-size:12px;"></div>
-          <div id="readQuestions"></div>
-        </div>
-      </div>
-
-      <!-- 3.3 SPEAKING PART 1 & 2 (CÓ KHUNG CÂU MẪU) -->
-      <div id="skill-speaking" style="display:none;">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-            <span style="font-size:13px; font-weight:700; color:#c084fc; white-space:nowrap;">Chủ đề nói:</span>
-            <select id="speakPartSelect" style="padding:7px 10px; font-size:12px;" onchange="loadSpeaking(this.value)">
-              <option value="0">Part 1: Học tập & Trường lớp</option>
-              <option value="1">Part 1: Quê hương (Hometown)</option>
-              <option value="2">Part 1: Sở thích & Thời gian rảnh</option>
-              <option value="3">Part 2: Nơi học tập yêu thích (2p)</option>
-            </select>
-          </div>
-          <div style="background:rgba(192,132,252,0.12); border:1px solid rgba(192,132,252,0.3); padding:14px; border-radius:14px; margin-bottom:12px;">
-            <div id="speakPrompt" style="font-size:15px; font-weight:700; line-height:1.5; margin-bottom:8px;"></div>
-            <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px; width:auto;" onclick="speak(document.getElementById('speakPrompt').innerText, 0.88)">🔊 Nghe câu hỏi</button>
-          </div>
-
-          <div style="font-size:12px; font-weight:700; color:#34d399; margin-bottom:6px;">🧩 KHUNG CÂU TRẢ LỜI GỢI Ý (DỄ ÁP DỤNG):</div>
-          <div class="frame-box" id="speakFrame"></div>
-
-          <div class="timer-display" id="speakTimer">01:00</div>
-          <div class="grid-2" style="margin-bottom:14px;">
-            <button class="btn btn-secondary" onclick="startSpeakTimer(45)">⏱️ 45s Part 1</button>
-            <button class="btn btn-primary" onclick="startSpeakTimer(120)">🎙️ 2p Part 2</button>
-          </div>
-
-          <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:12px; margin-bottom:12px;">
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Ghi âm giọng nói của bạn để nghe lại:</div>
-            <div class="grid-2">
-              <button class="btn btn-danger" id="btnRecStart" onclick="startRecording()">🔴 Ghi âm</button>
-              <button class="btn btn-secondary" id="btnRecStop" onclick="stopRecording()" disabled>⏹️ Dừng & Nghe</button>
-            </div>
-            <audio id="audioPlayback" controls style="width:100%; margin-top:10px; display:none; height:36px;"></audio>
-          </div>
-
-          <button class="btn btn-secondary" onclick="toggleSpeakIdeas()">📝 Xem Câu trả lời mẫu (Band 5.5 - 6.0)</button>
-          <div id="speakIdeas" class="explain-box" style="margin-top:10px;"></div>
-        </div>
-      </div>
-
-      <!-- 3.4 WRITING (TẬP VIẾT CÂU & ĐOẠN NGẮN) -->
-      <div id="skill-writing" style="display:none;">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-            <span style="font-size:13px; font-weight:700; color:#fbbf24; white-space:nowrap;">Bài tập viết:</span>
-            <select id="writeSelect" style="padding:7px 10px; font-size:12px;" onchange="loadWriting(this.value)">
-              <option value="0">Task 1: Viết câu mô tả xu hướng tăng/giảm</option>
-              <option value="1">Task 2: Viết 1 đoạn thân bài (Học tập)</option>
-              <option value="2">Task 2: Viết 1 đoạn thân bài (Công nghệ)</option>
-            </select>
-          </div>
-          <div id="writePrompt" style="font-size:14px; line-height:1.55; background:rgba(255,255,255,0.04); padding:12px; border-radius:12px; margin-bottom:10px;"></div>
-          <div style="font-size:12px; font-weight:700; color:#60a5fa; margin-bottom:6px;">🛠️ TỪ VỰNG & KHUNG CÂU HỖ TRỢ:</div>
-          <div class="frame-box" id="writeFrame"></div>
-
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px;">
-            <span>Tập viết câu / đoạn văn của bạn:</span>
-            <span id="wordCounter" style="color:#34d399; font-weight:700;">0 từ</span>
-          </div>
-          <textarea id="writeArea" rows="6" placeholder="Thử ghép các từ gợi ý ở trên thành câu hoàn chỉnh..." oninput="countWords()"></textarea>
-          <button class="btn btn-accent" style="margin-top:12px;" onclick="toggleSampleEssay()">📝 Xem Câu / Đoạn mẫu (Band 5.5 - 6.0)</button>
-          <div id="writeSample" class="passage-box" style="display:none; margin-top:12px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: QUẢN LÝ KHO TỪ ==================== -->
+    <!-- ==================== TAB 5: KHO TỪ & SAO LƯU ==================== -->
     <section id="sec-manage" class="section">
       <div class="card">
-        <h3 style="font-size:16px; margin-bottom:10px;">Thêm từ vựng mới của bạn</h3>
-        <div style="display:flex; flex-direction:column; gap:10px;">
+        <h3 style="font-size:15px; margin-bottom:10px;">Thêm từ vựng cá nhân</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
           <select id="newTopicSelect" onchange="toggleCustomTopicInput(this.value)"></select>
-          <input type="text" id="newCustomTopic" placeholder="Nhập tên chủ đề mới (VD: ✈️ Du lịch)..." style="display:none;" />
+          <input type="text" id="newCustomTopic" placeholder="Tên chủ đề mới..." style="display:none;" />
           <input type="text" id="newW" placeholder="Từ vựng (VD: convenient)" />
           <input type="text" id="newPos" placeholder="Loại từ (VD: adj - tính từ)" />
           <input type="text" id="newP" placeholder="Phiên âm (VD: /kənˈviːniənt/)" />
           <input type="text" id="newM" placeholder="Nghĩa tiếng Việt (VD: tiện lợi)" />
-          <input type="text" id="newE" placeholder="Ví dụ tiếng Anh (VD: Online shopping is very convenient.)" />
-          <input type="text" id="newEVi" placeholder="Dịch câu ví dụ (VD: Mua sắm trực tuyến rất tiện lợi.)" />
+          <input type="text" id="newE" placeholder="Ví dụ tiếng Anh" />
+          <input type="text" id="newEVi" placeholder="Dịch câu ví dụ" />
           <button class="btn btn-primary" onclick="addNewVocab()">+ Lưu vào kho từ</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="font-size:16px; margin-bottom:10px;">Sao lưu dữ liệu học tập</h3>
+        <h3 style="font-size:15px; margin-bottom:10px;">Sao lưu & Khôi phục dữ liệu</h3>
         <div class="grid-2">
           <button class="btn btn-secondary" onclick="backupData()">📋 Copy mã lưu</button>
           <button class="btn btn-secondary" onclick="restoreData()">📥 Khôi phục</button>
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-        <h3 style="font-size:15px; white-space:nowrap;">Kho từ (<span id="vocabCount">0</span>)</h3>
-        <select id="manageTopicFilter" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderManageList()"></select>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="font-size:14px;">Danh sách từ (<span id="vocabCount">0</span>)</h3>
+        <select id="manageTopicFilter" style="width:auto; padding:5px 9px; font-size:12px;" onchange="renderManageList()"></select>
       </div>
       <div id="manageList"></div>
     </section>
   </main>
 
   <nav>
-    <button class="nav-btn active" onclick="switchMainTab('vocab', this)">
+    <button class="nav-btn active" onclick="switchMainTab('overview', this)">
+      <span>📊</span><span>Tổng quan</span>
+    </button>
+    <button class="nav-btn" onclick="switchMainTab('skills', this)">
+      <span>🖥️</span><span>Phòng thi</span>
+    </button>
+    <button class="nav-btn" onclick="switchMainTab('vocab', this)">
       <span>🎮</span><span>Từ & Game</span>
     </button>
     <button class="nav-btn" onclick="switchMainTab('grammar', this)">
       <span>📐</span><span>Ngữ pháp</span>
-    </button>
-    <button class="nav-btn" onclick="switchMainTab('skills', this)">
-      <span>🎯</span><span>4 Kỹ năng</span>
     </button>
     <button class="nav-btn" onclick="switchMainTab('manage', this)">
       <span>📚</span><span>Kho từ</span>
@@ -531,37 +740,199 @@
   </nav>
 
   <script>
-    // ==================== DỮ LIỆU TỪ VỰNG BAND 4.0 - 5.5 THEO 5 CHỦ ĐỀ ====================
+    // ==================== 1. HỆ THỐNG STREAK & ANALYTICS TUẦN ====================
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function getWeekKey() {
+      const d = new Date();
+      const onejan = new Date(d.getFullYear(), 0, 1);
+      const week = Math.ceil((((d - onejan) / 86400000) + onejan.getDay() + 1) / 7);
+      return `${d.getFullYear()}-W${week}`;
+    }
+
+    let appStats = JSON.parse(localStorage.getItem('ielts_stats_v5')) || {
+      streak: 1,
+      lastActiveDate: getTodayStr(),
+      bands: { L: 4.5, R: 4.5, S: 4.0, W: 4.0 },
+      weekKey: getWeekKey(),
+      weeklyErrors: {
+        listening: 0,
+        reading: 0,
+        speaking: 0,
+        writing: 0,
+        grammar: 0,
+        vocab: 0
+      }
+    };
+
+    // Tự động reset lỗi sai nếu bước sang tuần mới
+    if (appStats.weekKey !== getWeekKey()) {
+      appStats.weekKey = getWeekKey();
+      appStats.weeklyErrors = { listening: 0, reading: 0, speaking: 0, writing: 0, grammar: 0, vocab: 0 };
+    }
+
+    function recordActivity(errorCategory = null) {
+      const today = getTodayStr();
+      if (appStats.lastActiveDate !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;
+        appStats.streak = (appStats.lastActiveDate === yStr) ? (appStats.streak + 1) : 1;
+        appStats.lastActiveDate = today;
+      }
+      if (errorCategory && appStats.weeklyErrors[errorCategory] !== undefined) {
+        appStats.weeklyErrors[errorCategory]++;
+      }
+      saveStats();
+    }
+
+    function saveStats() {
+      localStorage.setItem('ielts_stats_v5', JSON.stringify(appStats));
+      document.getElementById('streakDisplay').textContent = `🔥 ${appStats.streak} ngày`;
+      renderOverview();
+    }
+
+    function adjustBand(skill, delta) {
+      let val = appStats.bands[skill] + delta;
+      if (val < 3.0) val = 3.0;
+      if (val > 8.5) val = 8.5;
+      appStats.bands[skill] = val;
+      saveStats();
+    }
+
+    function resetWeeklyErrors() {
+      if (confirm("Đặt lại thống kê lỗi sai cho tuần mới?")) {
+        appStats.weeklyErrors = { listening: 0, reading: 0, speaking: 0, writing: 0, grammar: 0, vocab: 0 };
+        saveStats();
+      }
+    }
+
+    // ==================== VẼ SƠ ĐỒ TỨ GIÁC 4 KỸ NĂNG (SVG RADAR) ====================
+    function renderOverview() {
+      const { L, R, S, W } = appStats.bands;
+      document.getElementById('scoreL').textContent = L.toFixed(1);
+      document.getElementById('scoreR').textContent = R.toFixed(1);
+      document.getElementById('scoreS').textContent = S.toFixed(1);
+      document.getElementById('scoreW').textContent = W.toFixed(1);
+
+      const avg = (L + R + S + W) / 4;
+      const roundedOverall = Math.round(avg * 2) / 2;
+      document.getElementById('overallBandBadge').textContent = `Overall: ${roundedOverall.toFixed(1)}`;
+
+      const svg = document.getElementById('quadChart');
+      const cx = 145, cy = 125, maxR = 82;
+      const minBand = 3.0, maxBand = 7.0;
+      const norm = b => Math.max(0.15, Math.min(1, (b - minBand) / (maxBand - minBand)));
+
+      // 4 đỉnh: Top (Listening), Right (Reading), Bottom (Writing), Left (Speaking)
+      const pL = { x: cx, y: cy - maxR * norm(L) };
+      const pR = { x: cx + maxR * norm(R), y: cy };
+      const pW = { x: cx, y: cy + maxR * norm(W) };
+      const pS = { x: cx - maxR * norm(S), y: cy };
+
+      // Vẽ các vòng lưới đồng tâm (Band 4.0, 5.0, 6.0, 7.0)
+      let gridHtml = '';
+      [0.25, 0.5, 0.75, 1].forEach((ratio, idx) => {
+        const r = maxR * ratio;
+        gridHtml += `<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />`;
+        const bandLabel = (4 + idx).toFixed(0);
+        gridHtml += `<text x="${cx + 4}" y="${cy - r + 10}" fill="#64748b" font-size="9">${bandLabel}.0</text>`;
+      });
+
+      // Trục chéo
+      gridHtml += `
+        <line x1="${cx}" y1="${cy-maxR}" x2="${cx}" y2="${cy+maxR}" stroke="rgba(148,163,184,0.25)" />
+        <line x1="${cx-maxR}" y1="${cy}" x2="${cx+maxR}" y2="${cy}" stroke="rgba(148,163,184,0.25)" />
+      `;
+
+      // Đa giác tứ giác năng lực người dùng
+      const polyPoints = `${pL.x},${pL.y} ${pR.x},${pR.y} ${pW.x},${pW.y} ${pS.x},${pS.y}`;
+      const userPoly = `
+        <polygon points="${polyPoints}" fill="rgba(59, 130, 246, 0.32)" stroke="#38bdf8" stroke-width="2.5" />
+        <circle cx="${pL.x}" cy="${pL.y}" r="4.5" fill="#60a5fa" />
+        <circle cx="${pR.x}" cy="${pR.y}" r="4.5" fill="#34d399" />
+        <circle cx="${pW.x}" cy="${pW.y}" r="4.5" fill="#fbbf24" />
+        <circle cx="${pS.x}" cy="${pS.y}" r="4.5" fill="#c084fc" />
+      `;
+
+      // Nhãn 4 đỉnh
+      const labels = `
+        <text x="${cx}" y="22" fill="#60a5fa" font-size="12" font-weight="700" text-anchor="middle">🎧 Listening (${L.toFixed(1)})</text>
+        <text x="285" y="${cy+4}" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="end">📖 Reading (${R.toFixed(1)})</text>
+        <text x="${cx}" y="238" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">✍️ Writing (${W.toFixed(1)})</text>
+        <text x="5" y="${cy+4}" fill="#c084fc" font-size="11.5" font-weight="700" text-anchor="start">🎙️ Speaking (${S.toFixed(1)})</text>
+      `;
+
+      svg.innerHTML = gridHtml + userPoly + labels;
+
+      // Render thanh lỗi sai tuần
+      const err = appStats.weeklyErrors;
+      const items = [
+        { key: 'listening', name: '🎧 Listening (Nghe bắt từ khóa / số)', count: err.listening, color: '#60a5fa', advice: 'Bạn hay nhầm lẫn từ/số khi nghe tốc độ chuẩn. Hãy bật chế độ 🐢 Nghe chậm 0.72x trước, sau đó đối chiếu Audio Script.' },
+        { key: 'reading', name: '📖 Reading (Phân biệt False vs Not Given)', count: err.reading, color: '#34d399', advice: 'Bạn hay mất điểm ở dạng True/False/Not Given. Mẹo: Nếu bài đọc không nhắc tới thông tin đó (ví dụ giá tiền, so sánh hơn), hãy chọn NOT GIVEN thay vì suy đoán.' },
+        { key: 'speaking', name: '🎙️ Speaking (Độ trôi chảy & Phản xạ)', count: err.speaking, color: '#c084fc', advice: 'Tuần này bạn còn ngập ngừng khi nói. Hãy dùng Khung câu mẫu (Mở đầu + Lý do + Ví dụ) và luyện nói bấm giờ 45s mỗi ngày.' },
+        { key: 'writing', name: '✍️ Writing (Độ dài câu & Từ nối)', count: err.writing, color: '#fbbf24', advice: 'Bài viết tuần này hơi ngắn hoặc thiếu từ nối. Hãy áp dụng công thức PEEL (Luận điểm - Giải thích - Ví dụ) và dùng thêm However / Therefore.' },
+        { key: 'grammar', name: '📐 Ngữ pháp nền tảng (Thì / Bị động / Từ nối)', count: err.grammar, color: '#f87171', advice: 'Lỗi ngữ pháp cơ bản vẫn xuất hiện khi làm bài tập. Hãy ôn lại 4 chuyên đề trong tab Ngữ pháp để tránh mất điểm oan.' }
+      ];
+
+      const maxErr = Math.max(5, ...items.map(i => i.count));
+      const barContainer = document.getElementById('weeklyErrorBars');
+      barContainer.innerHTML = '';
+
+      items.forEach(it => {
+        const pct = Math.min(100, (it.count / maxErr) * 100);
+        barContainer.innerHTML += `
+          <div class="error-bar-row">
+            <div class="error-bar-label">
+              <span>${it.name}</span>
+              <span style="color:${it.color};">${it.count} lỗi</span>
+            </div>
+            <div class="error-track">
+              <div class="error-fill" style="width:${pct}%; background:${it.color};"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Tìm điểm yếu lớn nhất trong tuần
+      const sorted = [...items].sort((a, b) => b.count - a.count);
+      const diagBox = document.getElementById('weeklyDiagnosisBox');
+      if (sorted[0].count === 0) {
+        diagBox.innerHTML = `<strong>🌟 Nhận xét tuần này:</strong> Bạn chưa ghi nhận lỗi sai nào! Hãy vào tab <strong>Phòng thi</strong> làm thử 1 bài Listening hoặc Reading để hệ thống bắt đầu phân tích điểm yếu cho bạn.`;
+      } else {
+        diagBox.innerHTML = `<strong>🎯 Trọng tâm cải thiện tuần này (${sorted[0].name}):</strong><br>${sorted[0].advice}`;
+      }
+    }
+
+    // ==================== 2. TỪ VỰNG BAND 4.0 - 5.5 THEO CHỦ ĐỀ ====================
     const DEFAULT_VOCAB = [
-      // 1. Học tập (Education & Study)
       { id: 101, topic: "🎓 Học tập", w: "improve", pos: "verb - động từ", p: "/ɪmˈpruːv/", m: "cải thiện, làm tốt hơn", ex: "Reading English books every day helps improve my vocabulary.", exVi: "Đọc sách tiếng Anh mỗi ngày giúp cải thiện vốn từ vựng của tôi.", gap: "Reading English books every day helps _______ my vocabulary.", ok: false },
       { id: 102, topic: "🎓 Học tập", w: "concentrate", pos: "verb - động từ", p: "/ˈkɒnsntreɪt/", m: "tập trung", ex: "I cannot concentrate on my homework when the room is noisy.", exVi: "Tôi không thể tập trung làm bài tập khi phòng ồn ào.", gap: "I cannot _______ on my homework when the room is noisy.", ok: false },
       { id: 103, topic: "🎓 Học tập", w: "knowledge", pos: "noun - danh từ", p: "/ˈnɒlɪdʒ/", m: "kiến thức, sự hiểu biết", ex: "The internet gives students easy access to useful knowledge.", exVi: "Internet giúp học sinh dễ dàng tiếp cận kiến thức hữu ích.", gap: "The internet gives students easy access to useful _______.", ok: false },
       { id: 104, topic: "🎓 Học tập", w: "assignment", pos: "noun - danh từ", p: "/əˈsaɪnmənt/", m: "bài tập được giao", ex: "We have to submit our group assignment before Friday.", exVi: "Chúng tôi phải nộp bài tập nhóm trước thứ Sáu.", gap: "We have to submit our group _______ before Friday.", ok: false },
       { id: 105, topic: "🎓 Học tập", w: "motivate", pos: "verb - động từ", p: "/ˈməʊtɪveɪt/", m: "tạo động lực, thúc đẩy", ex: "Good teachers always know how to motivate their students.", exVi: "Giáo viên giỏi luôn biết cách tạo động lực cho học sinh.", gap: "Good teachers always know how to _______ their students.", ok: false },
 
-      // 2. Đời sống & Quê hương (Daily Life)
       { id: 201, topic: "🏡 Đời sống", w: "convenient", pos: "adj - tính từ", p: "/kənˈviːniənt/", m: "tiện lợi, thuận tiện", ex: "Living near a supermarket is very convenient for my family.", exVi: "Sống gần siêu thị rất tiện lợi cho gia đình tôi.", gap: "Living near a supermarket is very _______ for my family.", ok: false },
       { id: 202, topic: "🏡 Đời sống", w: "crowded", pos: "adj - tính từ", p: "/ˈkraʊdɪd/", m: "đông đúc", ex: "Big cities are often crowded and noisy during rush hours.", exVi: "Các thành phố lớn thường đông đúc và ồn ào vào giờ cao điểm.", gap: "Big cities are often _______ and noisy during rush hours.", ok: false },
       { id: 203, topic: "🏡 Đời sống", w: "affordable", pos: "adj - tính từ", p: "/əˈfɔːdəbl/", m: "giá cả phải chăng", ex: "Students prefer eating at restaurants with affordable prices.", exVi: "Học sinh thích ăn ở những quán có giá cả phải chăng.", gap: "Students prefer eating at restaurants with _______ prices.", ok: false },
       { id: 204, topic: "🏡 Đời sống", w: "tradition", pos: "noun - danh từ", p: "/trəˈdɪʃn/", m: "truyền thống", ex: "Eating together on Tet holiday is an important family tradition.", exVi: "Ăn cơm cùng nhau vào dịp Tết là một truyền thống gia đình quan trọng.", gap: "Eating together on Tet holiday is an important family _______.", ok: false },
       { id: 205, topic: "🏡 Đời sống", w: "neighborhood", pos: "noun - danh từ", p: "/ˈneɪbəhʊd/", m: "khu phố, khu dân cư", ex: "I live in a peaceful neighborhood with many green trees.", exVi: "Tôi sống ở một khu dân cư yên bình với nhiều cây xanh.", gap: "I live in a peaceful _______ with many green trees.", ok: false },
 
-      // 3. Công nghệ (Technology)
       { id: 301, topic: "💻 Công nghệ", w: "device", pos: "noun - danh từ", p: "/dɪˈvaɪs/", m: "thiết bị (điện tử)", ex: "A smartphone is a useful device for learning foreign languages.", exVi: "Điện thoại thông minh là một thiết bị hữu ích để học ngoại ngữ.", gap: "A smartphone is a useful _______ for learning foreign languages.", ok: false },
       { id: 302, topic: "💻 Công nghệ", w: "communicate", pos: "verb - động từ", p: "/kəˈmjuːnɪkeɪt/", m: "giao tiếp, liên lạc", ex: "Social media helps people communicate with friends easily.", exVi: "Mạng xã hội giúp mọi người liên lạc với bạn bè dễ dàng.", gap: "Social media helps people _______ with friends easily.", ok: false },
       { id: 303, topic: "💻 Công nghệ", w: "entertainment", pos: "noun - danh từ", p: "/ˌentəˈteɪnmənt/", m: "sự giải trí", ex: "Many young people watch videos online for entertainment.", exVi: "Nhiều bạn trẻ xem video trực tuyến để giải trí.", gap: "Many young people watch videos online for _______.", ok: false },
       { id: 304, topic: "💻 Công nghệ", w: "advantage", pos: "noun - danh từ", p: "/ədˈvɑːntɪdʒ/", m: "lợi ích, ưu điểm", ex: "One major advantage of online courses is saving travel time.", exVi: "Một ưu điểm lớn của khóa học trực tuyến là tiết kiệm thời gian đi lại.", gap: "One major _______ of online courses is saving travel time.", ok: false },
       { id: 305, topic: "💻 Công nghệ", w: "addicted", pos: "adj - tính từ", p: "/əˈdɪktɪd/", m: "nghiện, phụ thuộc vào", ex: "Some teenagers become addicted to playing video games.", exVi: "Một số thanh thiếu niên trở nên nghiện chơi trò chơi điện tử.", gap: "Some teenagers become _______ to playing video games.", ok: false },
 
-      // 4. Môi trường (Environment)
       { id: 401, topic: "🌍 Môi trường", w: "pollution", pos: "noun - danh từ", p: "/pəˈluːʃn/", m: "sự ô nhiễm", ex: "Motorbikes and factories cause serious air pollution in cities.", exVi: "Xe máy và nhà máy gây ra ô nhiễm không khí nghiêm trọng ở thành phố.", gap: "Motorbikes and factories cause serious air _______ in cities.", ok: false },
       { id: 402, topic: "🌍 Môi trường", w: "recycle", pos: "verb - động từ", p: "/ˌriːˈsaɪkl/", m: "tái chế", ex: "We should recycle plastic bottles and paper to reduce waste.", exVi: "Chúng ta nên tái chế chai nhựa và giấy để giảm rác thải.", gap: "We should _______ plastic bottles and paper to reduce waste.", ok: false },
       { id: 403, topic: "🌍 Môi trường", w: "protect", pos: "verb - động từ", p: "/prəˈtekt/", m: "bảo vệ", ex: "Planting more trees is a simple way to protect nature.", exVi: "Trồng thêm cây là một cách đơn giản để bảo vệ thiên nhiên.", gap: "Planting more trees is a simple way to _______ nature.", ok: false },
       { id: 404, topic: "🌍 Môi trường", w: "environment", pos: "noun - danh từ", p: "/ɪnˈvaɪrənmənt/", m: "môi trường", ex: "Using cloth bags is much better for the environment.", exVi: "Sử dụng túi vải tốt cho môi trường hơn nhiều.", gap: "Using cloth bags is much better for the _______.", ok: false },
       { id: 405, topic: "🌍 Môi trường", w: "transport", pos: "noun - danh từ", p: "/ˈtrænspɔːt/", m: "giao thông, phương tiện đi lại", ex: "Using public transport helps reduce traffic jams.", exVi: "Sử dụng phương tiện công cộng giúp giảm tắc đường.", gap: "Using public _______ helps reduce traffic jams.", ok: false },
 
-      // 5. Sức khỏe (Health)
       { id: 501, topic: "🏥 Sức khỏe", w: "balanced", pos: "adj - tính từ", p: "/ˈbælənst/", m: "cân bằng", ex: "Eating a balanced diet with vegetables keeps us healthy.", exVi: "Ăn chế độ cân bằng với rau xanh giúp chúng ta khỏe mạnh.", gap: "Eating a _______ diet with vegetables keeps us healthy.", ok: false },
       { id: 502, topic: "🏥 Sức khỏe", w: "habit", pos: "noun - danh từ", p: "/ˈhæbɪt/", m: "thói quen", ex: "Going to bed early is a good habit for students.", exVi: "Đi ngủ sớm là một thói quen tốt cho học sinh.", gap: "Going to bed early is a good _______ for students.", ok: false },
       { id: 503, topic: "🏥 Sức khỏe", w: "reduce", pos: "verb - động từ", p: "/rɪˈdjuːs/", m: "cắt giảm, làm giảm", ex: "Doing exercise regularly can help reduce stress after school.", exVi: "Tập thể dục đều đặn giúp giảm căng thẳng sau giờ học.", gap: "Doing exercise regularly can help _______ stress after school.", ok: false },
@@ -570,17 +941,8 @@
     ];
 
     function loadInitialVocab() {
-      const v4 = localStorage.getItem('ielts_vocab_v4_foundation');
-      if (v4) return JSON.parse(v4);
-      // Giữ lại các từ cá nhân người dùng từng tự thêm ở bản v3 nếu có
-      const v3 = localStorage.getItem('ielts_vocab_v3');
-      if (v3) {
-        try {
-          const oldArr = JSON.parse(v3);
-          const customOnly = oldArr.filter(item => item.id > 1000);
-          return [...customOnly, ...DEFAULT_VOCAB];
-        } catch (e) {}
-      }
+      const saved = localStorage.getItem('ielts_vocab_v4_foundation');
+      if (saved) return JSON.parse(saved);
       return [...DEFAULT_VOCAB];
     }
 
@@ -604,7 +966,7 @@
     function saveVocab() {
       localStorage.setItem('ielts_vocab_v4_foundation', JSON.stringify(vocabList));
       const done = vocabList.filter(v => v.ok).length;
-      document.getElementById('streakBadge').textContent = `Thuộc: ${done}/${vocabList.length}`;
+      document.getElementById('vocabBadge').textContent = `Thuộc: ${done}/${vocabList.length}`;
       document.getElementById('vocabCount').textContent = vocabList.length;
       renderTopicNav();
       refreshTopicDropdowns();
@@ -619,11 +981,10 @@
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== CHỦ ĐỀ ====================
+    // ==================== CHỦ ĐỀ & GAMES ====================
     function renderTopicNav() {
       const nav = document.getElementById('topicNav');
       nav.innerHTML = '';
-
       const allBtn = document.createElement('button');
       allBtn.className = 'pill topic-pill' + (selectedTopic === 'ALL' ? ' active' : '');
       allBtn.textContent = `Tất cả (${vocabList.length})`;
@@ -639,13 +1000,6 @@
         btn.onclick = () => selectTopic(topic);
         nav.appendChild(btn);
       });
-
-      const currentItems = getFilteredVocab();
-      const currentDone = currentItems.filter(v => v.ok).length;
-      document.getElementById('topicProgressText').textContent =
-        selectedTopic === 'ALL'
-          ? `Đã thuộc: ${currentDone}/${currentItems.length} từ`
-          : `${selectedTopic}: ${currentDone}/${currentItems.length} từ`;
     }
 
     function selectTopic(topic) {
@@ -690,7 +1044,6 @@
       document.getElementById('newCustomTopic').style.display = (val === '__CUSTOM__') ? 'block' : 'none';
     }
 
-    // ==================== FLASHCARD & TRÒ CHƠI ====================
     function switchVocabMode(mode, btn) {
       currentVocabMode = mode;
       document.querySelectorAll('#sec-vocab .pill:not(.topic-pill)').forEach(p => p.classList.remove('active'));
@@ -722,33 +1075,21 @@
       tag.style.color = item.ok ? '#34d399' : '#fbbf24';
     }
 
-    function speakCurrentFcWord() {
-      const list = getFilteredVocab();
-      if (list[fcIdx]) speak(list[fcIdx].w);
-    }
-
-    function speakCurrentFcEx() {
-      const list = getFilteredVocab();
-      if (list[fcIdx]) speak(list[fcIdx].ex || list[fcIdx].w);
-    }
-
-    function nextFlashcard() {
-      const list = getFilteredVocab();
-      fcIdx = (fcIdx + 1) % list.length;
-      renderFlashcard();
-    }
+    function speakCurrentFcWord() { const l = getFilteredVocab(); if (l[fcIdx]) speak(l[fcIdx].w); }
+    function speakCurrentFcEx() { const l = getFilteredVocab(); if (l[fcIdx]) speak(l[fcIdx].ex || l[fcIdx].w); }
+    function nextFlashcard() { fcIdx = (fcIdx + 1) % getFilteredVocab().length; renderFlashcard(); }
 
     function markVocab(status) {
-      const list = getFilteredVocab();
-      const target = list[fcIdx];
+      const target = getFilteredVocab()[fcIdx];
       if (!target) return;
       const realIdx = vocabList.findIndex(v => v.id === target.id);
       if (realIdx !== -1) vocabList[realIdx].ok = status;
+      recordActivity(status ? null : 'vocab');
       saveVocab();
       nextFlashcard();
     }
 
-    // Game 1: Match Mania
+    // Match Mania
     let matchSelected = null, matchSeconds = 0, matchInterval = null, matchedPairs = 0, targetPairsCount = 4;
     function initMatchGame() {
       clearInterval(matchInterval);
@@ -787,16 +1128,8 @@
 
     function handleMatchClick(el, tile) {
       if (tile.type === 'en') speak(tile.text);
-      if (!matchSelected) {
-        matchSelected = { el, tile };
-        el.classList.add('selected');
-        return;
-      }
-      if (matchSelected.el === el) {
-        el.classList.remove('selected');
-        matchSelected = null;
-        return;
-      }
+      if (!matchSelected) { matchSelected = { el, tile }; el.classList.add('selected'); return; }
+      if (matchSelected.el === el) { el.classList.remove('selected'); matchSelected = null; return; }
       if (matchSelected.tile.id === tile.id && matchSelected.tile.type !== tile.type) {
         el.classList.add('matched');
         matchSelected.el.classList.add('matched');
@@ -805,21 +1138,20 @@
         matchedPairs++;
         if (matchedPairs === targetPairsCount) {
           clearInterval(matchInterval);
+          recordActivity();
           setTimeout(() => alert(`Tuyệt vời! Bạn hoàn thành trong ${matchSeconds} giây!`), 200);
         }
       } else {
         el.classList.add('wrong');
         matchSelected.el.classList.add('wrong');
+        recordActivity('vocab');
         const prev = matchSelected.el;
         matchSelected = null;
-        setTimeout(() => {
-          el.classList.remove('wrong', 'selected');
-          prev.classList.remove('wrong', 'selected');
-        }, 450);
+        setTimeout(() => { el.classList.remove('wrong', 'selected'); prev.classList.remove('wrong', 'selected'); }, 450);
       }
     }
 
-    // Game 2: Context Gap-Fill
+    // Gap-Fill
     function initGapGame() {
       const topicPool = getFilteredVocab();
       const target = topicPool[Math.floor(Math.random() * topicPool.length)];
@@ -845,18 +1177,20 @@
             b.classList.add('correct');
             document.getElementById('gapFeedback').style.color = '#34d399';
             document.getElementById('gapFeedback').textContent = `Chính xác! ${target.w}: ${target.m}`;
+            recordActivity();
             speak(target.ex || target.w);
           } else {
             b.classList.add('wrong');
             document.getElementById('gapFeedback').style.color = '#f87171';
             document.getElementById('gapFeedback').textContent = `Chưa đúng! Đáp án là: ${target.w} (${target.m})`;
+            recordActivity('vocab');
           }
         };
         box.appendChild(b);
       });
     }
 
-    // Game 3: Word Scramble (Có nút Gợi ý 1 chữ)
+    // Scramble
     let scramTarget = null, scramPicked = [];
     function initScrambleGame() {
       const pool = getFilteredVocab();
@@ -881,12 +1215,7 @@
       if (nextPos >= cleanWord.length) return;
       const neededChar = cleanWord[nextPos];
       const found = window._scramLetters.find(item => !item.used && item.ch === neededChar);
-      if (found) {
-        found.used = true;
-        scramPicked.push(found);
-        renderScramble();
-        checkScramble();
-      }
+      if (found) { found.used = true; scramPicked.push(found); renderScramble(); checkScramble(); }
     }
 
     function renderScramble() {
@@ -898,11 +1227,7 @@
         const b = document.createElement('button');
         b.className = 'char-btn slot';
         b.textContent = item.ch;
-        b.onclick = () => {
-          item.used = false;
-          scramPicked.splice(pos, 1);
-          renderScramble();
-        };
+        b.onclick = () => { item.used = false; scramPicked.splice(pos, 1); renderScramble(); };
         slots.appendChild(b);
       });
 
@@ -911,12 +1236,7 @@
         const b = document.createElement('button');
         b.className = 'char-btn';
         b.textContent = item.ch;
-        b.onclick = () => {
-          item.used = true;
-          scramPicked.push(item);
-          renderScramble();
-          checkScramble();
-        };
+        b.onclick = () => { item.used = true; scramPicked.push(item); renderScramble(); checkScramble(); };
         bank.appendChild(b);
       });
     }
@@ -929,54 +1249,414 @@
         if (attempt === target) {
           st.style.color = '#34d399';
           st.textContent = `🎉 Chính xác! "${scramTarget.w}"`;
+          recordActivity();
           speak(scramTarget.w);
         } else {
           st.style.color = '#f87171';
           st.textContent = 'Chưa đúng thứ tự, chạm vào chữ ở trên để xếp lại nhé!';
+          recordActivity('vocab');
         }
       }
     }
 
-    // ==================== NGỮ PHÁP NỀN TẢNG 4.0 - 5.5 ====================
-    const GRAMMAR_DATA = [
+    // ==================== 3. PHÒNG THI IELTS ON COMPUTER (4 KỸ NĂNG) ====================
+    let examClocks = {};
+    function startExamClock(elId, seconds) {
+      clearInterval(examClocks[elId]);
+      let rem = seconds;
+      const el = document.getElementById(elId);
+      const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+      el.textContent = fmt(rem);
+      examClocks[elId] = setInterval(() => {
+        rem--;
+        el.textContent = fmt(rem);
+        if (rem <= 0) { clearInterval(examClocks[elId]); el.textContent = "TIME UP"; }
+      }, 1000);
+    }
+
+    function switchSkill(skill, btn) {
+      document.querySelectorAll('#sec-skills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      ['listening', 'reading', 'speaking', 'writing'].forEach(s => {
+        document.getElementById('skill-' + s).style.display = (s === skill) ? 'block' : 'none';
+      });
+    }
+
+    // 3.1 LISTENING
+    const LISTEN_DATA = [
       {
-        topic: "1. Hiện tại đơn vs. HT Hoàn thành",
-        desc: "Hiện tại đơn nói về thói quen, sự thật hiển nhiên (dùng nhiều ở Speaking Part 1). Hiện tại hoàn thành (have/has + V3) nói về hành động bắt đầu ở quá khứ và kéo dài đến hiện tại.",
-        formula: "HTĐ: S + V(s/es)  |  HTHT: S + have/has + V3/ed (for/since)",
-        ex: "I have studied English for three years. (Tôi đã học tiếng Anh được 3 năm rồi.)",
-        questions: [
-          { q: "My family _______ in this peaceful neighborhood for over ten years.", opts: ["lives", "has lived", "lived", "is living"], ans: 1, exp: "Có dấu hiệu 'for over ten years' (khoảng thời gian kéo dài tới hiện tại) nên dùng Hiện tại hoàn thành: 'has lived'." },
-          { q: "Every morning, public buses _______ crowded with students and workers.", opts: ["are", "have been", "were", "being"], ans: 0, exp: "Có 'Every morning' chỉ thói quen lặp lại hằng ngày nên dùng Hiện tại đơn: 'are'." }
+        title: "Test 1: Greenview Sports Center",
+        script: "Hello, welcome to Greenview Sports Center. Our student membership costs twenty-five dollars per month. The swimming pool opens at six thirty in the morning, and you can join free yoga classes every Saturday afternoon. Please bring your student card when you register.",
+        scriptVi: "Xin chào, chào mừng đến Trung tâm Thể thao Greenview. Thẻ hội viên học sinh giá 25 đô la/tháng. Hồ bơi mở cửa lúc 6:30 sáng, lớp yoga miễn phí vào chiều thứ Bảy. Vui lòng mang theo thẻ học sinh khi đăng ký.",
+        qs: [
+          { q: "1. Student membership fee: $_______ per month", ans: ["25", "twenty-five", "twenty five"] },
+          { q: "2. Free yoga classes are on _______ afternoon.", ans: ["saturday"] },
+          { q: "3. Item to bring when registering: _______ card", ans: ["student"] }
         ]
       },
       {
-        topic: "2. Câu bị động cơ bản (Passive)",
-        desc: "Dùng khi muốn nhấn mạnh đối tượng chịu tác động thay vì người thực hiện hành động. Cực kỳ hữu ích trong Writing Task 1 & Task 2.",
+        title: "Test 2: Student Dormitory Information",
+        script: "Good morning. The new student dormitory is located on River Street, just five minutes away from the main campus by bus. Each room includes a desk, a bookshelf, and free high-speed internet. Dinner is served in the canteen from six to eight in the evening.",
+        scriptVi: "Chào buổi sáng. Ký túc xá mới nằm trên đường River, cách khu giảng đường chính 5 phút đi xe buýt. Mỗi phòng có bàn học, kệ sách và internet tốc độ cao miễn phí. Bữa tối phục vụ tại căn-tin từ 6 đến 8 giờ tối.",
+        qs: [
+          { q: "1. Location: _______ Street", ans: ["river"] },
+          { q: "2. Travel time to main campus by bus: _______ minutes", ans: ["5", "five"] },
+          { q: "3. Dinner is served in the _______.", ans: ["canteen"] }
+        ]
+      }
+    ];
+
+    let curListen = 0;
+    function initListening() {
+      const sel = document.getElementById('listenSelect');
+      LISTEN_DATA.forEach((item, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = item.title;
+        sel.appendChild(opt);
+      });
+      loadListening(0);
+    }
+
+    function loadListening(idx) {
+      curListen = idx;
+      const item = LISTEN_DATA[idx];
+      const tr = document.getElementById('listenTranscript');
+      tr.style.display = 'none';
+      tr.innerHTML = `<div style="margin-bottom:8px;"><strong>Audio Script:</strong> ${item.script}</div><div style="color:#475569;"><strong>Dịch nghĩa:</strong> ${item.scriptVi}</div>`;
+      const box = document.getElementById('listenQuestions');
+      const pal = document.getElementById('listenPalette');
+      box.innerHTML = '';
+      pal.innerHTML = '<span style="color:#94a3b8; font-weight:700; margin-right:4px;">Part 1:</span>';
+
+      item.qs.forEach((q, i) => {
+        box.innerHTML += `
+          <div style="margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:600; margin-bottom:4px;">${q.q}</div>
+            <input type="text" id="lq_${i}" placeholder="Type answer..." oninput="markPaletteAnswered('lpal_${i}', this.value)" />
+            <div id="lfb_${i}" style="font-size:12px; margin-top:4px; font-weight:700;"></div>
+          </div>`;
+        pal.innerHTML += `<div class="q-num-box" id="lpal_${i}">${i+1}</div>`;
+      });
+    }
+
+    function markPaletteAnswered(palId, val) {
+      const el = document.getElementById(palId);
+      if (el) el.classList.toggle('answered', val.trim().length > 0);
+    }
+
+    function playListening(rate) { speak(LISTEN_DATA[curListen].script, rate); }
+    function toggleTranscript() {
+      const el = document.getElementById('listenTranscript');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function checkListening() {
+      let correctCount = 0;
+      const qs = LISTEN_DATA[curListen].qs;
+      qs.forEach((q, i) => {
+        const val = document.getElementById(`lq_${i}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`lfb_${i}`);
+        const pal = document.getElementById(`lpal_${i}`);
+        const isRight = q.ans.some(a => val === a.toLowerCase());
+        pal.classList.remove('answered', 'correct', 'wrong');
+        if (isRight) {
+          correctCount++;
+          fb.style.color = '#34d399'; fb.textContent = `✓ Correct (${q.ans[0]})`;
+          pal.classList.add('correct');
+        } else {
+          fb.style.color = '#f87171'; fb.textContent = `✗ Answer: ${q.ans[0]}`;
+          pal.classList.add('wrong');
+          recordActivity('listening');
+        }
+      });
+      if (correctCount === qs.length) {
+        recordActivity();
+        appStats.bands.L = Math.min(6.5, appStats.bands.L + 0.5);
+        saveStats();
+      }
+    }
+
+    // 3.2 READING
+    const READ_DATA = [
+      {
+        title: "Passage 1: Printed Books vs E-books",
+        text: "Although digital devices are very popular today, many students still enjoy reading printed books. Studies show that reading on paper helps people concentrate better because there are no notifications or messages to distract them. In addition, reading for thirty minutes before going to bed can reduce stress and improve sleep quality. However, printed books are heavier to carry than e-books when traveling.",
+        vocabNote: "📌 Từ khóa: notifications (thông báo), distract (làm xao nhãng), sleep quality (chất lượng giấc ngủ).",
+        qs: [
+          { q: "1. Reading printed books helps people focus better than reading on digital screens.", ans: "TRUE", exp: "Bài đọc nêu: 'reading on paper helps people concentrate better because there are no notifications... to distract them'." },
+          { q: "2. Printed books are cheaper to buy than e-books.", ans: "NOT GIVEN", exp: "Bài đọc chỉ so sánh độ nặng khi mang theo ('heavier to carry'), không nhắc đến giá tiền." },
+          { q: "3. Reading before bedtime makes it harder for people to sleep.", ans: "FALSE", exp: "Trái với bài đọc: 'reading for thirty minutes before going to bed can... improve sleep quality'." }
+        ]
+      },
+      {
+        title: "Passage 2: Green Transport in Cities",
+        text: "In many large cities, traffic jams and air pollution have become serious problems. To solve this issue, local governments are encouraging residents to use public transport such as buses and electric trains. In Copenhagen, more than half of the population rides bicycles to work or school every day. Cycling is not only affordable and good for the environment, but it also keeps people energetic.",
+        vocabNote: "📌 Từ khóa: residents (cư dân), population (dân số), cycling (việc đạp xe).",
+        qs: [
+          { q: "1. Over 50 percent of people in Copenhagen cycle to work or school daily.", ans: "TRUE", exp: "Đoạn văn ghi: 'more than half of the population rides bicycles to work or school every day' (more than half = hơn 50%)." },
+          { q: "2. Riding a bicycle is expensive for most residents.", ans: "FALSE", exp: "Bài đọc khẳng định: 'Cycling is not only affordable...' (affordable = giá cả phải chăng)." }
+        ]
+      }
+    ];
+
+    function initReading() {
+      const sel = document.getElementById('readSelect');
+      READ_DATA.forEach((r, i) => {
+        const o = document.createElement('option');
+        o.value = i; o.textContent = r.title;
+        sel.appendChild(o);
+      });
+      loadReading(0);
+    }
+
+    function loadReading(idx) {
+      const r = READ_DATA[idx];
+      document.getElementById('readPassage').textContent = r.text;
+      document.getElementById('readVocabNote').textContent = r.vocabNote;
+      const box = document.getElementById('readQuestions');
+      const pal = document.getElementById('readPalette');
+      box.innerHTML = '';
+      pal.innerHTML = '<span style="color:#94a3b8; font-weight:700; margin-right:4px;">Questions:</span>';
+
+      r.qs.forEach((q, qi) => {
+        pal.innerHTML += `<div class="q-num-box" id="rpal_${qi}">${qi+1}</div>`;
+        const div = document.createElement('div');
+        div.style.marginBottom = '12px';
+        div.innerHTML = `<div style="font-size:13.5px; font-weight:600; margin-bottom:7px;">${q.q}</div>`;
+        ['TRUE', 'FALSE', 'NOT GIVEN'].forEach(choice => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.style.display = 'inline-block';
+          btn.style.width = '32%';
+          btn.style.marginRight = '1%';
+          btn.style.textAlign = 'center';
+          btn.style.padding = '9px 3px';
+          btn.style.fontSize = '12px';
+          btn.textContent = choice;
+          btn.onclick = () => {
+            div.querySelectorAll('button').forEach(b => b.disabled = true);
+            const pBox = document.getElementById(`rpal_${qi}`);
+            if (choice === q.ans) {
+              btn.classList.add('correct');
+              pBox.classList.add('correct');
+              recordActivity();
+            } else {
+              btn.classList.add('wrong');
+              pBox.classList.add('wrong');
+              recordActivity('reading');
+            }
+            expDiv.style.display = 'block';
+          };
+          div.appendChild(btn);
+        });
+        const expDiv = document.createElement('div');
+        expDiv.className = 'explain-box';
+        expDiv.textContent = `Đáp án: ${q.ans} — ${q.exp}`;
+        div.appendChild(expDiv);
+        box.appendChild(div);
+      });
+    }
+
+    // 3.3 SPEAKING
+    const SPEAK_DATA = [
+      {
+        prompt: "Part 1: What subjects do you enjoy studying at school? Why?",
+        frame: "• Mở đầu: Actually, my favorite subject at school is [tên môn học]...\n• Lý do 1: ...because it helps me [improve my logical thinking / gain useful knowledge].\n• Lý do 2: Besides, my teacher is very supportive and always motivates us.",
+        sample: "Actually, my favorite subject at school is Informatics because it helps me improve my logical thinking and problem-solving skills. Besides, my teacher is very supportive and always motivates us to create interesting projects."
+      },
+      {
+        prompt: "Part 1: What do you like most about your hometown?",
+        frame: "• Mở đầu: What I love most about my hometown is [the peaceful atmosphere / the friendly people].\n• Giải thích: Unlike big cities, it is not too crowded or noisy.\n• Ví dụ: There are many green trees and clean beaches where I can relax after school.",
+        sample: "What I love most about my hometown is its peaceful atmosphere. Unlike big cities, it is not too crowded or noisy. There are many green trees and clean streets where I can relax and feel energetic after a stressful week at school."
+      },
+      {
+        prompt: "Part 1: What do you usually do in your free time?",
+        frame: "• Mở đầu: In my free time, I usually [listen to music / take photos / read books].\n• Lợi ích: It is a great way for me to reduce stress after doing school assignments.\n• Tần suất: I often spend about thirty minutes doing this every evening.",
+        sample: "In my free time, I usually listen to music and take photos of the night sky. It is a great way for me to reduce stress after finishing my school assignments. I often spend about thirty minutes doing this every evening."
+      },
+      {
+        prompt: "Part 2: Describe a quiet place where you like to study.\nYou should say:\n- Where it is\n- How often you go there\n- What you do there\nAnd explain why you like studying in this place.",
+        frame: "1. Giới thiệu: Today, I would like to talk about [my bedroom / the school library], which is my favorite place to study.\n2. Tần suất & Hoạt động: I study there almost every evening. I usually do my homework and review new English vocabulary.\n3. Lý do thích: The main reason I love this place is that it is very quiet and comfortable, so I can concentrate easily.",
+        sample: "Today, I would like to talk about my own bedroom, which is my favorite place to study. I study there almost every evening after dinner. Usually, I do my school assignments and use my laptop to practice English vocabulary. The main reason I love this place is that it is very quiet and comfortable. Because there is no noise, I can concentrate easily and finish my work faster."
+      }
+    ];
+
+    let speakTimerInt = null;
+    function loadSpeaking(idx) {
+      document.getElementById('speakPrompt').innerText = SPEAK_DATA[idx].prompt;
+      document.getElementById('speakFrame').innerText = SPEAK_DATA[idx].frame;
+      const ideas = document.getElementById('speakIdeas');
+      ideas.style.display = 'none';
+      ideas.innerText = '🗣️ Bài mẫu Band 5.5 - 6.0:\n"' + SPEAK_DATA[idx].sample + '"';
+    }
+    function toggleSpeakIdeas() {
+      const el = document.getElementById('speakIdeas');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+    function startSpeakTimer(sec) {
+      clearInterval(speakTimerInt);
+      let rem = sec;
+      const disp = document.getElementById('speakTimer');
+      const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+      disp.textContent = fmt(rem);
+      speakTimerInt = setInterval(() => {
+        rem--;
+        disp.textContent = fmt(rem);
+        if (rem <= 0) { clearInterval(speakTimerInt); disp.textContent = "TIME UP"; }
+      }, 1000);
+    }
+
+    function logSpeakingSelfCheck(isGood) {
+      if (isGood) {
+        recordActivity();
+        appStats.bands.S = Math.min(6.5, appStats.bands.S + 0.5);
+        saveStats();
+        alert("Tuyệt vời! Đã ghi nhận tiến bộ Speaking lên Sơ đồ Tứ giác.");
+      } else {
+        recordActivity('speaking');
+        alert("Đã ghi nhận vào báo cáo tuần để nhắc bạn luyện thêm độ trôi chảy!");
+      }
+    }
+
+    let mediaRecorder, audioChunks = [];
+    async function startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
+          const url = URL.createObjectURL(blob);
+          const audio = document.getElementById('audioPlayback');
+          audio.src = url;
+          audio.style.display = 'block';
+        };
+        mediaRecorder.start();
+        document.getElementById('btnRecStart').disabled = true;
+        document.getElementById('btnRecStart').textContent = '🎙️ Recording...';
+        document.getElementById('btnRecStop').disabled = false;
+      } catch (err) {
+        alert("Hãy cấp quyền Micro cho trình duyệt Safari trong Cài đặt iPhone để dùng tính năng ghi âm nhé.");
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+        document.getElementById('btnRecStart').disabled = false;
+        document.getElementById('btnRecStart').textContent = '🔴 Ghi âm lại';
+        document.getElementById('btnRecStop').disabled = true;
+      }
+    }
+
+    // 3.4 WRITING
+    const WRITE_DATA = [
+      {
+        prompt: "Task 1 Practice: Viết 2–3 câu mô tả số liệu: 'Tỷ lệ học sinh sử dụng internet để học tập tăng mạnh từ 40% năm 2015 lên 85% năm 2025.'",
+        frame: "• Từ vựng tăng trưởng: increased significantly (tăng đáng kể), rose sharply (tăng mạnh).\n• Cấu trúc: The percentage of [đối tượng] + increased from [số cũ] in [năm] to [số mới] in [năm].",
+        sample: "【Câu mẫu chuẩn Band 6.0】\nThe percentage of students using the internet for studying increased significantly from 40% in 2015 to 85% in 2025. This shows that online learning has become much more popular."
+      },
+      {
+        prompt: "Task 2 Practice (50–70 từ): Viết 1 đoạn nêu lợi ích của việc tự học ở nhà (Studying alone at home).",
+        frame: "• Câu 1 (Point): Studying alone at home brings several clear benefits to students.\n• Câu 2 (Explain): Firstly, it is very quiet, so learners can concentrate better on their assignments.\n• Câu 3 (Example): For example, they can review difficult lessons at their own speed without distractions.",
+        sample: "【Đoạn văn mẫu Band 6.0】\nStudying alone at home brings several clear benefits to students. Firstly, a quiet room helps learners concentrate better on their school assignments. For example, they can review difficult lessons at their own speed without any distractions from classmates. Therefore, self-study can significantly improve their academic results."
+      },
+      {
+        prompt: "Task 2 Practice (50–70 từ): Viết 1 đoạn nêu tác hại của việc dùng điện thoại quá nhiều (Using smartphones too much).",
+        frame: "• Câu 1 (Point): Spending too much time on smartphones can negatively affect students.\n• Câu 2 (Explain): When young people become addicted to social media or games, they often sleep late.\n• Câu 3 (Result): As a result, they feel tired and cannot focus at school the next day.",
+        sample: "【Đoạn văn mẫu Band 6.0】\nSpending too much time on smartphones can negatively affect students' health and study. When young people become addicted to social media or video games, they often go to bed very late. As a result, they lack energy and cannot concentrate on lessons at school the next morning."
+      }
+    ];
+
+    function loadWriting(idx) {
+      document.getElementById('writePrompt').textContent = WRITE_DATA[idx].prompt;
+      document.getElementById('writeFrame').innerText = WRITE_DATA[idx].frame;
+      document.getElementById('writeFeedbackBox').style.display = 'none';
+      const s = document.getElementById('writeSample');
+      s.style.display = 'none';
+      s.innerText = WRITE_DATA[idx].sample;
+    }
+
+    function countWords() {
+      const txt = document.getElementById('writeArea').value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('wordCounter').textContent = `Word Count: ${count}`;
+    }
+
+    function checkWritingQuality() {
+      const txt = document.getElementById('writeArea').value.trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const fb = document.getElementById('writeFeedbackBox');
+      fb.style.display = 'block';
+
+      if (words < 25) {
+        fb.style.color = '#f87171';
+        fb.textContent = `⚠️ Bài viết mới có ${words} từ (quá ngắn). Hãy viết ít nhất 35–50 từ để đủ ý.`;
+        recordActivity('writing');
+        return;
+      }
+
+      const connectors = ['firstly', 'secondly', 'however', 'therefore', 'because', 'although', 'for example', 'as a result', 'besides'];
+      const usedConnectors = connectors.filter(c => txt.toLowerCase().includes(c));
+      if (usedConnectors.length === 0) {
+        fb.style.color = '#fbbf24';
+        fb.textContent = `💡 Đạt ${words} từ nhưng chưa thấy từ nối lập luận (ví dụ: Because, Firstly, For example, Therefore). Hãy bổ sung để tăng điểm mạch lạc!`;
+        recordActivity('writing');
+      } else {
+        fb.style.color = '#34d399';
+        fb.textContent = `✅ Tốt lắm! Bài viết dài ${words} từ và đã sử dụng từ nối (${usedConnectors.join(', ')}).`;
+        recordActivity();
+        appStats.bands.W = Math.min(6.5, appStats.bands.W + 0.5);
+        saveStats();
+      }
+    }
+
+    function toggleSampleEssay() {
+      const el = document.getElementById('writeSample');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // ==================== 4. NGỮ PHÁP ====================
+    const GRAMMAR_DATA = [
+      {
+        topic: "1. Hiện tại đơn vs. HT Hoàn thành",
+        desc: "Hiện tại đơn nói về thói quen, sự thật hiển nhiên. Hiện tại hoàn thành (have/has + V3) nói về hành động kéo dài từ quá khứ đến hiện tại.",
+        formula: "HTĐ: S + V(s/es)  |  HTHT: S + have/has + V3/ed (for/since)",
+        ex: "I have studied English for three years.",
+        questions: [
+          { q: "My family _______ in this peaceful neighborhood for over ten years.", opts: ["lives", "has lived", "lived", "is living"], ans: 1, exp: "Có 'for over ten years' (kéo dài tới hiện tại) nên dùng Hiện tại hoàn thành: 'has lived'." },
+          { q: "Every morning, public buses _______ crowded with students.", opts: ["are", "have been", "were", "being"], ans: 0, exp: "Có 'Every morning' chỉ thói quen hằng ngày nên dùng Hiện tại đơn: 'are'." }
+        ]
+      },
+      {
+        topic: "2. Câu bị động cơ bản",
+        desc: "Dùng khi nhấn mạnh đối tượng chịu tác động thay vì người thực hiện hành động.",
         formula: "S + am/is/are (hoặc was/were) + V3/ed (+ by O)",
         ex: "Plastic bottles are recycled to protect the environment.",
         questions: [
-          { q: "Thousands of new trees _______ in the city park last month.", opts: ["planted", "were planted", "are planted", "planting"], ans: 1, exp: "Cây 'được trồng' (bị động) và có 'last month' (quá khứ) nên dùng 'were planted'." },
-          { q: "Today, smartphones _______ by millions of students to learn English.", opts: ["use", "used", "are used", "using"], ans: 2, exp: "Điện thoại 'được sử dụng' ở hiện tại ('Today') nên dùng bị động hiện tại đơn: 'are used'." }
+          { q: "Thousands of new trees _______ in the city park last month.", opts: ["planted", "were planted", "are planted", "planting"], ans: 1, exp: "Cây 'được trồng' (bị động) + 'last month' (quá khứ) -> 'were planted'." },
+          { q: "Today, smartphones _______ by millions of students to learn English.", opts: ["use", "used", "are used", "using"], ans: 2, exp: "Điện thoại 'được sử dụng' ở hiện tại ('Today') -> 'are used'." }
         ]
       },
       {
         topic: "3. Từ nối câu (Although / However / Therefore)",
-        desc: "Giúp nối các ý đơn lẻ thành câu ghép mạch lạc (tăng điểm Coherence & Cohesion từ 4.5 lên 6.0).",
+        desc: "Giúp nối các ý đơn lẻ thành câu ghép mạch lạc (tăng điểm Coherence & Cohesion).",
         formula: "Although + S + V, S + V  |  Câu 1. However, Câu 2.  |  Câu 1. Therefore, Câu 2.",
         ex: "Although online learning is convenient, some students find it hard to concentrate.",
         questions: [
-          { q: "_______ living in a big city is expensive, it offers many good job opportunities.", opts: ["Because", "Although", "Therefore", "However"], ans: 1, exp: "Hai vế mang nghĩa tương phản (đắt đỏ >< nhiều cơ hội việc làm) nên dùng 'Although' (Mặc dù) ở đầu câu." },
-          { q: "Air pollution is getting worse. _______, people should use public transport more often.", opts: ["Although", "Because", "Therefore", "But"], ans: 2, exp: "Vế sau là kết quả/giải pháp của vế trước, đứng sau dấu chấm và trước dấu phẩy nên dùng 'Therefore' (Do đó)." }
+          { q: "_______ living in a big city is expensive, it offers many good job opportunities.", opts: ["Because", "Although", "Therefore", "However"], ans: 1, exp: "Hai vế tương phản (đắt đỏ >< nhiều cơ hội) nên dùng 'Although' ở đầu câu." },
+          { q: "Air pollution is getting worse. _______, people should use public transport more often.", opts: ["Although", "Because", "Therefore", "But"], ans: 2, exp: "Vế sau là giải pháp/kết quả của vế trước nên dùng 'Therefore'." }
         ]
       },
       {
-        topic: "4. Mệnh đề quan hệ (Who / Which / That)",
-        desc: "Dùng 'who' thay cho người và 'which/that' thay cho vật để mở rộng câu trả lời Speaking và Writing.",
+        topic: "4. Mệnh đề quan hệ (Who / Which)",
+        desc: "Dùng 'who' thay cho người và 'which/that' thay cho vật để mở rộng câu trả lời.",
         formula: "N (người) + who + V  |  N (vật) + which/that + V",
         ex: "I like teachers who make lessons fun and easy to understand.",
         questions: [
-          { q: "A laptop is an electronic device _______ helps me do my school assignments.", opts: ["who", "which", "where", "when"], ans: 1, exp: "'Electronic device' là danh từ chỉ vật và làm chủ ngữ cho động từ 'helps' nên dùng 'which'." },
-          { q: "Students _______ have a balanced diet usually feel more energetic at school.", opts: ["which", "who", "whose", "where"], ans: 1, exp: "'Students' là danh từ chỉ người nên dùng đại từ quan hệ 'who'." }
+          { q: "A laptop is an electronic device _______ helps me do my school assignments.", opts: ["who", "which", "where", "when"], ans: 1, exp: "'Electronic device' là vật nên dùng 'which'." },
+          { q: "Students _______ have a balanced diet usually feel more energetic at school.", opts: ["which", "who", "whose", "where"], ans: 1, exp: "'Students' là người nên dùng 'who'." }
         ]
       }
     ];
@@ -1020,10 +1700,13 @@
         b.textContent = opt;
         b.onclick = () => {
           document.querySelectorAll('#gramOptions .opt-btn').forEach(x => x.disabled = true);
-          if (i === q.ans) b.classList.add('correct');
-          else {
+          if (i === q.ans) {
+            b.classList.add('correct');
+            recordActivity();
+          } else {
             b.classList.add('wrong');
             document.querySelectorAll('#gramOptions .opt-btn')[q.ans].classList.add('correct');
+            recordActivity('grammar');
           }
           exp.style.display = 'block';
         };
@@ -1037,272 +1720,7 @@
       renderGrammar();
     }
 
-    // ==================== 4 KỸ NĂNG (ĐỊNH HƯỚNG 4.0 -> 5.5) ====================
-    function switchSkill(skill, btn) {
-      document.querySelectorAll('#sec-skills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      ['listening', 'reading', 'speaking', 'writing'].forEach(s => {
-        document.getElementById('skill-' + s).style.display = (s === skill) ? 'block' : 'none';
-      });
-    }
-
-    // 1. LISTENING PART 1
-    const LISTEN_DATA = [
-      {
-        title: "Part 1: Đăng ký CLB Thể thao (Sports Club)",
-        script: "Hello, welcome to Greenview Sports Center. Our student membership costs twenty-five dollars per month. The swimming pool opens at six thirty in the morning, and you can join free yoga classes every Saturday afternoon. Please bring your student card when you register.",
-        scriptVi: "Xin chào, chào mừng đến với Trung tâm Thể thao Greenview. Thẻ hội viên học sinh có giá 25 đô la mỗi tháng. Hồ bơi mở cửa lúc 6:30 sáng và bạn có thể tham gia các lớp yoga miễn phí vào mỗi chiều thứ Bảy. Vui lòng mang theo thẻ học sinh khi đăng ký.",
-        qs: [
-          { q: "1. Student membership fee: $_______ per month (nhập số hoặc chữ)", ans: ["25", "twenty-five", "twenty five"] },
-          { q: "2. Free yoga classes are on _______ afternoon.", ans: ["saturday"] },
-          { q: "3. Item to bring when registering: _______ card", ans: ["student"] }
-        ]
-      },
-      {
-        title: "Part 1: Thông tin Ký túc xá Sinh viên",
-        script: "Good morning. The new student dormitory is located on River Street, just five minutes away from the main campus by bus. Each room includes a desk, a bookshelf, and free high-speed internet. Dinner is served in the canteen from six to eight in the evening.",
-        scriptVi: "Chào buổi sáng. Ký túc xá sinh viên mới nằm trên đường River, chỉ cách khu giảng đường chính 5 phút đi xe buýt. Mỗi phòng có bàn học, kệ sách và internet tốc độ cao miễn phí. Bữa tối được phục vụ tại căn-tin từ 6 đến 8 giờ tối.",
-        qs: [
-          { q: "1. Location: _______ Street", ans: ["river"] },
-          { q: "2. Travel time to main campus by bus: _______ minutes", ans: ["5", "five"] },
-          { q: "3. Dinner is served in the _______.", ans: ["canteen"] }
-        ]
-      }
-    ];
-
-    let curListen = 0;
-    function initListening() {
-      const sel = document.getElementById('listenSelect');
-      LISTEN_DATA.forEach((item, i) => {
-        const opt = document.createElement('option');
-        opt.value = i; opt.textContent = item.title;
-        sel.appendChild(opt);
-      });
-      loadListening(0);
-    }
-
-    function loadListening(idx) {
-      curListen = idx;
-      const item = LISTEN_DATA[idx];
-      const tr = document.getElementById('listenTranscript');
-      tr.style.display = 'none';
-      tr.innerHTML = `<div style="margin-bottom:8px;"><strong>English:</strong> ${item.script}</div><div style="color:#94a3b8;"><strong>Dịch nghĩa:</strong> ${item.scriptVi}</div>`;
-      const box = document.getElementById('listenQuestions');
-      box.innerHTML = '';
-      item.qs.forEach((q, i) => {
-        box.innerHTML += `
-          <div style="margin-bottom:10px;">
-            <div style="font-size:13px; font-weight:600; margin-bottom:5px;">${q.q}</div>
-            <input type="text" id="lq_${i}" placeholder="Gõ 1 từ hoặc số nghe được..." />
-            <div id="lfb_${i}" style="font-size:12px; margin-top:4px; font-weight:700;"></div>
-          </div>`;
-      });
-    }
-
-    function playListening(rate) { speak(LISTEN_DATA[curListen].script, rate); }
-    function toggleTranscript() {
-      const el = document.getElementById('listenTranscript');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-    function checkListening() {
-      LISTEN_DATA[curListen].qs.forEach((q, i) => {
-        const val = document.getElementById(`lq_${i}`).value.trim().toLowerCase();
-        const fb = document.getElementById(`lfb_${i}`);
-        const isRight = q.ans.some(a => val === a.toLowerCase());
-        if (isRight) {
-          fb.style.color = '#34d399'; fb.textContent = `✓ Chính xác! (${q.ans[0]})`;
-        } else {
-          fb.style.color = '#f87171'; fb.textContent = `✗ Đáp án đúng: ${q.ans[0]}`;
-        }
-      });
-    }
-
-    // 2. READING B1
-    const READ_DATA = [
-      {
-        title: "Bài 1: Lợi ích của việc đọc sách giấy",
-        text: "Although digital devices are very popular today, many students still enjoy reading printed books. Studies show that reading on paper helps people concentrate better because there are no notifications or messages to distract them. In addition, reading for thirty minutes before going to bed can reduce stress and improve sleep quality. However, printed books are heavier to carry than e-books when traveling.",
-        vocabNote: "📌 Từ khóa: notifications (thông báo điện thoại), distract (làm xao nhãng), sleep quality (chất lượng giấc ngủ).",
-        qs: [
-          { q: "1. Reading printed books helps people focus better than reading on digital screens.", ans: "TRUE", exp: "Bài đọc nêu: 'reading on paper helps people concentrate better because there are no notifications... to distract them'." },
-          { q: "2. Printed books are cheaper to buy than e-books.", ans: "NOT GIVEN", exp: "Bài đọc chỉ so sánh về độ nặng khi mang theo ('heavier to carry'), không nhắc đến giá tiền." },
-          { q: "3. Reading before bedtime makes it harder for people to sleep.", ans: "FALSE", exp: "Trái với bài đọc: 'reading for thirty minutes before going to bed can... improve sleep quality'." }
-        ]
-      },
-      {
-        title: "Bài 2: Giao thông xanh tại các thành phố",
-        text: "In many large cities, traffic jams and air pollution have become serious problems. To solve this issue, local governments are encouraging residents to use public transport such as buses and electric trains. In Copenhagen, more than half of the population rides bicycles to work or school every day. Cycling is not only affordable and good for the environment, but it also keeps people energetic.",
-        vocabNote: "📌 Từ khóa: residents (cư dân), population (dân số), cycling (việc đạp xe).",
-        qs: [
-          { q: "1. Over 50 percent of people in Copenhagen cycle to work or school daily.", ans: "TRUE", exp: "Đoạn văn ghi: 'more than half of the population rides bicycles to work or school every day' (more than half = hơn 50%)." },
-          { q: "2. Riding a bicycle is expensive for most residents.", ans: "FALSE", exp: "Bài đọc khẳng định: 'Cycling is not only affordable...' (affordable = giá cả phải chăng, không đắt)." }
-        ]
-      }
-    ];
-
-    function initReading() {
-      const sel = document.getElementById('readSelect');
-      READ_DATA.forEach((r, i) => {
-        const o = document.createElement('option');
-        o.value = i; o.textContent = r.title;
-        sel.appendChild(o);
-      });
-      loadReading(0);
-    }
-
-    function loadReading(idx) {
-      const r = READ_DATA[idx];
-      document.getElementById('readPassage').textContent = r.text;
-      document.getElementById('readVocabNote').textContent = r.vocabNote;
-      const box = document.getElementById('readQuestions');
-      box.innerHTML = '';
-      r.qs.forEach((q) => {
-        const div = document.createElement('div');
-        div.style.marginBottom = '14px';
-        div.innerHTML = `<div style="font-size:14px; font-weight:600; margin-bottom:8px;">${q.q}</div>`;
-        ['TRUE', 'FALSE', 'NOT GIVEN'].forEach(choice => {
-          const btn = document.createElement('button');
-          btn.className = 'opt-btn';
-          btn.style.display = 'inline-block';
-          btn.style.width = '32%';
-          btn.style.marginRight = '1%';
-          btn.style.textAlign = 'center';
-          btn.style.padding = '10px 4px';
-          btn.textContent = choice;
-          btn.onclick = () => {
-            div.querySelectorAll('button').forEach(b => b.disabled = true);
-            if (choice === q.ans) btn.classList.add('correct');
-            else btn.classList.add('wrong');
-            expDiv.style.display = 'block';
-          };
-          div.appendChild(btn);
-        });
-        const expDiv = document.createElement('div');
-        expDiv.className = 'explain-box';
-        expDiv.textContent = `Đáp án: ${q.ans} — ${q.exp}`;
-        div.appendChild(expDiv);
-        box.appendChild(div);
-      });
-    }
-
-    // 3. SPEAKING PART 1 & 2 (CÓ KHUNG CÂU MẪU BAND 5.5 - 6.0)
-    const SPEAK_DATA = [
-      {
-        prompt: "Part 1: What subjects do you enjoy studying at school? Why?",
-        frame: "• Mở đầu: Actually, my favorite subject at school is [tên môn học]...\n• Lý do 1: ...because it helps me [improve my logical thinking / gain useful knowledge].\n• Lý do 2: Besides, my teacher is very friendly and always motivates us.",
-        sample: "Actually, my favorite subject at school is Informatics because it helps me improve my logical thinking and problem-solving skills. Besides, my teacher is very supportive and always motivates us to create interesting projects."
-      },
-      {
-        prompt: "Part 1: What do you like most about your hometown?",
-        frame: "• Mở đầu: What I love most about my hometown is [the peaceful atmosphere / the friendly people].\n• Giải thích: Unlike big cities, it is not too crowded or noisy.\n• Ví dụ: There are many green trees and clean beaches where I can relax after school.",
-        sample: "What I love most about my hometown is its peaceful atmosphere. Unlike big cities, it is not too crowded or noisy. There are many green trees and clean streets where I can relax and feel energetic after a stressful week at school."
-      },
-      {
-        prompt: "Part 1: What do you usually do in your free time?",
-        frame: "• Mở đầu: In my free time, I usually [listen to music / take photos / read books].\n• Lợi ích: It is a great way for me to reduce stress after doing school assignments.\n• Tần suất: I often spend about thirty minutes doing this every evening.",
-        sample: "In my free time, I usually listen to music and take photos of the night sky. It is a great way for me to reduce stress after finishing my school assignments. I often spend about thirty minutes doing this every evening."
-      },
-      {
-        prompt: "Part 2: Describe a quiet place where you like to study.\nYou should say:\n- Where it is\n- How often you go there\n- What you do there\nAnd explain why you like studying in this place.",
-        frame: "1. Giới thiệu: Today, I would like to talk about [my bedroom / the school library], which is my favorite place to study.\n2. Tần suất & Hoạt động: I study there almost every evening. I usually do my homework and review new English vocabulary.\n3. Lý do thích: The main reason I love this place is that it is very quiet and comfortable, so I can concentrate easily without any distractions.",
-        sample: "Today, I would like to talk about my own bedroom, which is my favorite place to study. I study there almost every evening after dinner. Usually, I do my school assignments and use my laptop to practice English vocabulary. The main reason I love this place is that it is very quiet and comfortable. Because there is no noise, I can concentrate easily and finish my work faster."
-      }
-    ];
-
-    let speakTimerInt = null;
-    function loadSpeaking(idx) {
-      document.getElementById('speakPrompt').innerText = SPEAK_DATA[idx].prompt;
-      document.getElementById('speakFrame').innerText = SPEAK_DATA[idx].frame;
-      const ideas = document.getElementById('speakIdeas');
-      ideas.style.display = 'none';
-      ideas.innerText = '🗣️ Bài mẫu Band 5.5 - 6.0:\n"' + SPEAK_DATA[idx].sample + '"';
-    }
-    function toggleSpeakIdeas() {
-      const el = document.getElementById('speakIdeas');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-    function startSpeakTimer(sec) {
-      clearInterval(speakTimerInt);
-      let rem = sec;
-      const disp = document.getElementById('speakTimer');
-      const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-      disp.textContent = fmt(rem);
-      speakTimerInt = setInterval(() => {
-        rem--;
-        disp.textContent = fmt(rem);
-        if (rem <= 0) { clearInterval(speakTimerInt); disp.textContent = "Hết giờ!"; }
-      }, 1000);
-    }
-
-    let mediaRecorder, audioChunks = [];
-    async function startRecording() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream);
-        audioChunks = [];
-        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/mp4' });
-          const url = URL.createObjectURL(blob);
-          const audio = document.getElementById('audioPlayback');
-          audio.src = url;
-          audio.style.display = 'block';
-        };
-        mediaRecorder.start();
-        document.getElementById('btnRecStart').disabled = true;
-        document.getElementById('btnRecStart').textContent = '🎙️ Đang ghi...';
-        document.getElementById('btnRecStop').disabled = false;
-      } catch (err) {
-        alert("Hãy cấp quyền Micro cho trình duyệt Safari trong Cài đặt iPhone để dùng tính năng ghi âm nhé.");
-      }
-    }
-
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-        document.getElementById('btnRecStart').disabled = false;
-        document.getElementById('btnRecStart').textContent = '🔴 Ghi lại';
-        document.getElementById('btnRecStop').disabled = true;
-      }
-    }
-
-    // 4. WRITING (GHÉP CÂU & ĐOẠN VĂN PEEL CHO 4.0 - 5.5)
-    const WRITE_DATA = [
-      {
-        prompt: "Bài tập Task 1: Hãy viết 2–3 câu mô tả số liệu: 'Tỷ lệ học sinh sử dụng internet để học tập tăng mạnh từ 40% năm 2015 lên 85% năm 2025.'",
-        frame: "• Từ vựng tăng trưởng: increased significantly (tăng đáng kể), rose sharply (tăng mạnh).\n• Cấu trúc: The percentage of [đối tượng] + increased from [số cũ] in [năm] to [số mới] in [năm].",
-        sample: "【Câu mẫu chuẩn Band 6.0】\nThe percentage of students using the internet for studying increased significantly from 40% in 2015 to 85% in 2025. This shows that online learning has become much more popular."
-      },
-      {
-        prompt: "Bài tập Task 2 (Viết 1 đoạn 50–70 từ): Nêu 1 lợi ích của việc tự học ở nhà (Studying alone at home).",
-        frame: "• Câu 1 (Point - Luận điểm): Studying alone at home brings several clear benefits to students.\n• Câu 2 (Explain - Giải thích): Firstly, it is very quiet, so learners can concentrate better on their assignments.\n• Câu 3 (Example - Ví dụ): For example, they can review difficult lessons at their own speed without distractions.",
-        sample: "【Đoạn văn mẫu Band 6.0】\nStudying alone at home brings several clear benefits to students. Firstly, a quiet room helps learners concentrate better on their school assignments. For example, they can review difficult lessons at their own speed without any distractions from classmates. Therefore, self-study can significantly improve their academic results."
-      },
-      {
-        prompt: "Bài tập Task 2 (Viết 1 đoạn 50–70 từ): Nêu 1 tác hại của việc dùng điện thoại quá nhiều (Using smartphones too much).",
-        frame: "• Câu 1 (Point): Spending too much time on smartphones can negatively affect students.\n• Câu 2 (Explain): When young people become addicted to social media or games, they often sleep late.\n• Câu 3 (Result): As a result, they feel tired and cannot focus at school the next day.",
-        sample: "【Đoạn văn mẫu Band 6.0】\nSpending too much time on smartphones can negatively affect students' health and study. When young people become addicted to social media or video games, they often go to bed very late. As a result, they lack energy and cannot concentrate on lessons at school the next morning."
-      }
-    ];
-
-    function loadWriting(idx) {
-      document.getElementById('writePrompt').textContent = WRITE_DATA[idx].prompt;
-      document.getElementById('writeFrame').innerText = WRITE_DATA[idx].frame;
-      const s = document.getElementById('writeSample');
-      s.style.display = 'none';
-      s.innerText = WRITE_DATA[idx].sample;
-    }
-    function countWords() {
-      const txt = document.getElementById('writeArea').value.trim();
-      const count = txt ? txt.split(/\s+/).length : 0;
-      document.getElementById('wordCounter').textContent = `${count} từ`;
-    }
-    function toggleSampleEssay() {
-      const el = document.getElementById('writeSample');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-
-    // ==================== QUẢN LÝ KHO TỪ & NAVIGATION ====================
+    // ==================== 5. QUẢN LÝ KHO TỪ & NAVIGATION ====================
     function addNewVocab() {
       let topic = document.getElementById('newTopicSelect').value;
       if (topic === '__CUSTOM__') {
@@ -1335,7 +1753,7 @@
       list.forEach(v => {
         const div = document.createElement('div');
         div.className = 'card';
-        div.style.padding = '12px 14px';
+        div.style.padding = '11px 13px';
         div.style.marginBottom = '8px';
         div.style.display = 'flex';
         div.style.justifyContent = 'space-between';
@@ -1344,9 +1762,9 @@
         const info = document.createElement('div');
         info.style.cursor = 'pointer';
         info.innerHTML = `
-          <div style="font-size:11px; color:#34d399; font-weight:700; margin-bottom:2px;">${v.topic || 'Foundation'}</div>
-          <div style="font-weight:700; font-size:15px;">${v.w} <span style="font-size:12px; color:#60a5fa; font-weight:400;">${v.p || ''}</span></div>
-          <div style="font-size:13px; color:var(--muted);">${v.m}</div>
+          <div style="font-size:11px; color:#34d399; font-weight:700;">${v.topic || 'Foundation'}</div>
+          <div style="font-weight:700; font-size:14.5px;">${v.w} <span style="font-size:11.5px; color:#60a5fa; font-weight:400;">${v.p || ''}</span></div>
+          <div style="font-size:12.5px; color:var(--muted);">${v.m}</div>
         `;
         info.onclick = () => speak(v.w);
 
@@ -1371,8 +1789,9 @@
     }
 
     function backupData() {
-      navigator.clipboard.writeText(JSON.stringify(vocabList)).then(() => {
-        alert("Đã copy mã sao lưu vào bộ nhớ tạm! Bạn có thể dán vào Ghi chú iPhone để lưu.");
+      const payload = JSON.stringify({ vocab: vocabList, stats: appStats });
+      navigator.clipboard.writeText(payload).then(() => {
+        alert("Đã copy toàn bộ dữ liệu (Từ vựng + Streak + Biểu đồ) vào bộ nhớ tạm!");
       });
     }
 
@@ -1380,9 +1799,16 @@
       const raw = prompt("Dán mã sao lưu của bạn vào đây:");
       if (!raw) return;
       try {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) { vocabList = arr; saveVocab(); renderManageList(); alert("Khôi phục thành công!"); }
-      } catch { alert("Mã không hợp lệ!"); }
+        const parsed = JSON.parse(raw);
+        if (parsed.vocab && Array.isArray(parsed.vocab)) {
+          vocabList = parsed.vocab;
+          if (parsed.stats) appStats = parsed.stats;
+          saveVocab();
+          saveStats();
+          renderManageList();
+          alert("Khôi phục toàn bộ dữ liệu thành công!");
+        }
+      } catch { alert("Mã sao lưu không hợp lệ!"); }
     }
 
     function switchMainTab(name, btn) {
@@ -1390,11 +1816,13 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('sec-' + name).classList.add('active');
       btn.classList.add('active');
+      if (name === 'overview') renderOverview();
       if (name === 'vocab') { renderTopicNav(); renderFlashcard(); }
       if (name === 'manage') { refreshTopicDropdowns(); renderManageList(); }
     }
 
-    // Khởi tạo toàn bộ ứng dụng
+    // Khởi chạy toàn bộ ứng dụng
+    saveStats();
     saveVocab();
     renderFlashcard();
     initGrammar();
